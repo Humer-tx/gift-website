@@ -23,7 +23,7 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div className="md:col-span-1">
             <Link href="/" className="flex items-center">
-              <Image src="https://github.com/Sapareux07/pics/blob/main/Group%201.png?raw=true" alt="Logo" width={140} height={40} className="h-auto w-auto" />
+              <Image src="https://github.com/Sapareux07/pics/blob/main/Group%201.png?raw=true" alt="Logo" width={160} height={40} className="h-auto w-auto" />
             </Link>
             <p className="mt-2 text-muted-foreground">Auto Mobile Detailing & House Cleaning.</p>
           </div>
