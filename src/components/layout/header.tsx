@@ -75,7 +75,7 @@ export function Header() {
       <div className="container flex h-20 items-center">
         <div className="mr-4 flex items-center">
           <Link href="/" className="flex items-center">
-            <Image src="https://github.com/Sapareux07/pics/blob/main/ChatGPT%20Image%20Aug%202,%202025,%2004_59_55%20PM.png?raw=true" alt="Logo" width={150} height={50} className="h-12 w-auto" />
+            <Image src="https://github.com/Sapareux07/pics/blob/main/ChatGPT%20Image%20Aug%202,%202025,%2004_59_55%20PM.png?raw=true" alt="Logo" width={180} height={40} className="h-10 w-auto" />
           </Link>
         </div>
         
@@ -102,7 +102,7 @@ export function Header() {
               <div className="flex flex-col h-full">
                 <div className="flex justify-between items-center mb-8">
                   <Link href="/" className="flex items-center" onClick={() => setIsMobileMenuOpen(false)}>
-                     <Image src="https://github.com/Sapareux07/pics/blob/main/ChatGPT%20Image%20Aug%202,%202025,%2004_59_55%20PM.png?raw=true" alt="Logo" width={150} height={50} className="h-12 w-auto" />
+                     <Image src="https://github.com/Sapareux07/pics/blob/main/ChatGPT%20Image%20Aug%202,%202025,%2004_59_55%20PM.png?raw=true" alt="Logo" width={180} height={40} className="h-10 w-auto" />
                   </Link>
                   <Button variant="ghost" size="icon" onClick={() => setIsMobileMenuOpen(false)}>
                     <X className="h-6 w-6" />
