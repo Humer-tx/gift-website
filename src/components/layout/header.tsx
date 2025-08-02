@@ -72,18 +72,18 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container flex h-20 items-center">
-        <div className="mr-4 flex items-center">
+      <div className="container flex h-20 items-center justify-between">
+        <div className="flex items-center">
           <Link href="/" className="flex items-center">
             <Image src="https://github.com/Sapareux07/pics/blob/main/ChatGPT%20Image%20Aug%202,%202025,%2004_59_55%20PM.png?raw=true" alt="Logo" width={180} height={40} className="h-10 w-auto" />
           </Link>
         </div>
         
-        <nav className="hidden md:flex md:items-center md:gap-6 text-sm">
+        <nav className="hidden md:flex flex-1 items-center justify-center gap-6 text-sm">
           {renderNavLinks()}
         </nav>
 
-        <div className="flex flex-1 items-center justify-end gap-2">
+        <div className="flex items-center justify-end gap-2" style={{minWidth: '180px'}}>
           <Button asChild className="hidden sm:inline-flex rounded-full">
             <Link href="/booking">Book Now</Link>
           </Button>
