@@ -1,7 +1,7 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Facebook, Instagram, Twitter } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { LogoIcon } from "../logo-icon";
 
 export function Footer() {
   const socialLinks = [
@@ -23,7 +23,7 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div className="md:col-span-1">
             <Link href="/" className="flex items-center gap-2 font-bold !font-headline text-xl">
-              <LogoIcon className="h-12 w-12" />
+              <Image src="https://raw.githubusercontent.com/Sapareux07/pics/main/ChatGPT%20Image%20Aug%202,%202025,%2004_44_18%20PM.png" alt="Logo" width={48} height={48} className="h-12 w-12" />
               Gift
             </Link>
             <p className="mt-2 text-muted-foreground">Auto Mobile Detailing & House Cleaning.</p>

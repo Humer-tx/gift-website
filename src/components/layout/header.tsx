@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 
@@ -13,7 +14,6 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
-import { LogoIcon } from "../logo-icon";
 
 const navLinks = [
   { name: "About Us", href: "/about" },
@@ -75,7 +75,7 @@ export function Header() {
       <div className="container flex h-20 items-center">
         <div className="mr-4 flex items-center">
           <Link href="/" className="flex items-center gap-2 font-bold !font-headline text-lg">
-            <LogoIcon className="h-16 w-16" />
+            <Image src="https://raw.githubusercontent.com/Sapareux07/pics/main/ChatGPT%20Image%20Aug%202,%202025,%2004_44_18%20PM.png" alt="Logo" width={64} height={64} className="h-16 w-16" />
             <span className="hidden sm:inline-block">Gift Auto Mobile Detailing</span>
           </Link>
         </div>
@@ -103,7 +103,7 @@ export function Header() {
               <div className="flex flex-col h-full">
                 <div className="flex justify-between items-center mb-8">
                   <Link href="/" className="flex items-center gap-2 font-bold !font-headline text-lg" onClick={() => setIsMobileMenuOpen(false)}>
-                    <LogoIcon className="h-12 w-12" />
+                     <Image src="https://raw.githubusercontent.com/Sapareux07/pics/main/ChatGPT%20Image%20Aug%202,%202025,%2004_44_18%20PM.png" alt="Logo" width={48} height={48} className="h-12 w-12" />
                     <span>Gift Auto Mobile Detailing</span>
                   </Link>
                   <Button variant="ghost" size="icon" onClick={() => setIsMobileMenuOpen(false)}>
