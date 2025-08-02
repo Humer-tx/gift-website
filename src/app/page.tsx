@@ -27,7 +27,7 @@ const services = [
     link: "/services/house-cleaning",
   },
   {
-    icon: <Sparkles className="h-12 w-12 text-primary" />,
+    icon: <Image src="https://github.com/Sapareux07/pics/blob/main/ChatGPT%20Image%20Aug%202,%202025,%2004_44_18%20PM.png?raw=true" alt="Combo Deal" width={48} height={48} className="h-12 w-12 text-primary" />,
     title: "Combo Deal",
     description: "The ultimate clean for your car and home. Book together and save 20%!",
     link: "/services/combo-deals",
