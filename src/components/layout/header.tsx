@@ -28,7 +28,6 @@ const navLinks = [
   },
   { name: "Pricing", href: "/pricing" },
   { name: "Gallery", href: "/gallery" },
-  { name: "Testimonials", href: "/testimonials" },
   { name: "Contact", href: "/contact" },
   { name: "FAQ", href: "/faq" },
   { name: "Admin", href: "/admin"},
