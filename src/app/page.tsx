@@ -78,7 +78,7 @@ export default function Home() {
     <div className="flex flex-col">
       <section className="relative h-[60vh] min-h-[500px] w-full">
         <Image
-          src="https://placehold.co/1920x1080"
+          src="https://github.com/Sapareux07/pics/blob/main/ChatGPT%20Image%20Aug%202,%202025,%2005_48_11%20PM.png?raw=true"
           alt="Car and home cleaning in progress"
           layout="fill"
           objectFit="cover"
