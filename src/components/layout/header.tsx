@@ -16,7 +16,6 @@ import { cn } from "@/lib/utils";
 import { LogoIcon } from "../logo-icon";
 
 const navLinks = [
-  { name: "Home", href: "/" },
   { name: "About Us", href: "/about" },
   { 
     name: "Services", 
@@ -79,7 +78,7 @@ export function Header() {
         <div className="mr-4 flex items-center">
           <Link href="/" className="flex items-center gap-2 font-bold !font-headline text-lg">
             <LogoIcon className="h-8 w-8 text-primary" />
-            Gift
+            Gift Auto Mobile Detailing
           </Link>
         </div>
         
@@ -107,7 +106,7 @@ export function Header() {
                 <div className="flex justify-between items-center mb-8">
                   <Link href="/" className="flex items-center gap-2 font-bold !font-headline text-lg">
                     <LogoIcon className="h-8 w-8 text-primary" />
-                    Gift
+                    Gift Auto Mobile Detailing
                   </Link>
                   <Button variant="ghost" size="icon" onClick={() => setIsMobileMenuOpen(false)}>
                     <X className="h-6 w-6" />
