@@ -74,9 +74,8 @@ export function Header() {
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-20 items-center">
         <div className="mr-4 flex items-center">
-          <Link href="/" className="flex items-center gap-2 font-bold !font-headline text-lg">
-            <Image src="https://raw.githubusercontent.com/Sapareux07/pics/main/ChatGPT%20Image%20Aug%202,%202025,%2004_44_18%20PM.png" alt="Logo" width={64} height={64} className="h-16 w-16" />
-            <span className="hidden sm:inline-block">Gift Auto Mobile Detailing</span>
+          <Link href="/" className="flex items-center">
+            <Image src="https://github.com/Sapareux07/pics/blob/main/ChatGPT%20Image%20Aug%202,%202025,%2004_59_55%20PM.png?raw=true" alt="Logo" width={150} height={50} className="h-12 w-auto" />
           </Link>
         </div>
         
@@ -102,9 +101,8 @@ export function Header() {
             <SheetContent side="right" className="w-full">
               <div className="flex flex-col h-full">
                 <div className="flex justify-between items-center mb-8">
-                  <Link href="/" className="flex items-center gap-2 font-bold !font-headline text-lg" onClick={() => setIsMobileMenuOpen(false)}>
-                     <Image src="https://raw.githubusercontent.com/Sapareux07/pics/main/ChatGPT%20Image%20Aug%202,%202025,%2004_44_18%20PM.png" alt="Logo" width={48} height={48} className="h-12 w-12" />
-                    <span>Gift Auto Mobile Detailing</span>
+                  <Link href="/" className="flex items-center" onClick={() => setIsMobileMenuOpen(false)}>
+                     <Image src="https://github.com/Sapareux07/pics/blob/main/ChatGPT%20Image%20Aug%202,%202025,%2004_59_55%20PM.png?raw=true" alt="Logo" width={150} height={50} className="h-12 w-auto" />
                   </Link>
                   <Button variant="ghost" size="icon" onClick={() => setIsMobileMenuOpen(false)}>
                     <X className="h-6 w-6" />

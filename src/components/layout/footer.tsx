@@ -22,9 +22,8 @@ export function Footer() {
       <div className="container mx-auto px-4 py-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div className="md:col-span-1">
-            <Link href="/" className="flex items-center gap-2 font-bold !font-headline text-xl">
-              <Image src="https://raw.githubusercontent.com/Sapareux07/pics/main/ChatGPT%20Image%20Aug%202,%202025,%2004_44_18%20PM.png" alt="Logo" width={48} height={48} className="h-12 w-12" />
-              Gift
+            <Link href="/" className="flex items-center">
+              <Image src="https://github.com/Sapareux07/pics/blob/main/ChatGPT%20Image%20Aug%202,%202025,%2004_59_55%20PM.png?raw=true" alt="Logo" width={150} height={50} className="h-12 w-auto" />
             </Link>
             <p className="mt-2 text-muted-foreground">Auto Mobile Detailing & House Cleaning.</p>
           </div>
