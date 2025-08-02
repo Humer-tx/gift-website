@@ -15,7 +15,7 @@ export default function AboutUsPage() {
       <section className="py-16 md:py-24">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
-            <h1 className="text-4xl md:text-5xl font-bold">About Gift Auto</h1>
+            <h1 className="text-4xl md:text-5xl font-bold">About Gift</h1>
             <p className="mt-4 text-lg text-muted-foreground max-w-3xl mx-auto">
               Learn about our journey, our values, and the people who make our service a gift.
             </p>
@@ -39,7 +39,7 @@ export default function AboutUsPage() {
             <div>
               <h2 className="text-3xl font-bold mb-4">Our Founder's Story</h2>
               <p className="text-muted-foreground mb-4">
-                Gift Auto was born from a simple yet powerful idea: to turn the mundane task of cleaning into a meaningful act of service. Our founder, Grace, discovered that a clean car or a spotless home wasn't just about aesthetics—it was about providing a sense of peace, clarity, and renewal to others.
+                Gift was born from a simple yet powerful idea: to turn the mundane task of cleaning into a meaningful act of service. Our founder, Grace, discovered that a clean car or a spotless home wasn't just about aesthetics—it was about providing a sense of peace, clarity, and renewal to others.
               </p>
               <p className="text-muted-foreground">
                 Driven by a deep-seated Christian faith, the mission became clear: to offer a service that feels like a gift, delivered with kindness, integrity, and a commitment to grace. Every client is treated like family, and every job is an opportunity to make someone's day a little brighter.

@@ -7,7 +7,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "Gift Auto Mobile Detailing",
+  title: "Gift Auto Mobile Detailing & House Cleaning",
   description: "A Gift of Clean – Renewed by Grace",
 };
 

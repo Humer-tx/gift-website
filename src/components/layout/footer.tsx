@@ -24,9 +24,9 @@ export function Footer() {
           <div className="md:col-span-1">
             <Link href="/" className="flex items-center gap-2 font-bold !font-headline text-xl">
               <LogoIcon className="h-8 w-8 text-primary" />
-              Gift Auto
+              Gift
             </Link>
-            <p className="mt-2 text-muted-foreground">A Gift of Clean – Renewed by Grace.</p>
+            <p className="mt-2 text-muted-foreground">Auto Mobile Detailing & House Cleaning.</p>
           </div>
           <div className="grid grid-cols-2 md:col-span-3 gap-8">
             <div>
@@ -56,7 +56,7 @@ export function Footer() {
           </div>
         </div>
         <div className="mt-8 border-t pt-4 text-center text-sm text-muted-foreground">
-          <p>&copy; {new Date().getFullYear()} Gift Auto Mobile Detailing &amp; House Cleaning. All Rights Reserved.</p>
+          <p>&copy; {new Date().getFullYear()} Gift Auto Mobile Detailing & House Cleaning. All Rights Reserved.</p>
         </div>
       </div>
     </footer>

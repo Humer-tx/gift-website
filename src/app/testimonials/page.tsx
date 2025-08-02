@@ -84,7 +84,7 @@ export default function TestimonialsPage() {
       <div className="bg-card p-8 md:p-12 rounded-xl shadow-xl">
         <div className="text-center mb-8">
           <h2 className="text-3xl font-bold">Share Your Experience</h2>
-          <p className="mt-2 text-muted-foreground">Help others discover the Gift Auto difference.</p>
+          <p className="mt-2 text-muted-foreground">Help others discover the Gift difference.</p>
         </div>
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="max-w-2xl mx-auto space-y-6">
@@ -112,7 +112,7 @@ export default function TestimonialsPage() {
                       <FormControl>
                         <SelectTrigger>
                           <SelectValue placeholder="Select a service" />
-                        </SelectTrigger>
+                        </Trigger>
                       </FormControl>
                       <SelectContent>
                         <SelectItem value="auto">Auto Detailing</SelectItem>
@@ -134,7 +134,7 @@ export default function TestimonialsPage() {
                       <FormControl>
                         <SelectTrigger>
                           <SelectValue placeholder="Select a rating" />
-                        </SelectTrigger>
+                        </Trigger>
                       </FormControl>
                       <SelectContent>
                         {[5, 4, 3, 2, 1].map(r => 
