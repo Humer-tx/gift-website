@@ -16,7 +16,6 @@ import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 
 const navLinks = [
-  { name: "About Us", href: "/about" },
   { 
     name: "Services", 
     href: "#",
@@ -28,6 +27,7 @@ const navLinks = [
   },
   { name: "Pricing", href: "/pricing" },
   { name: "Gallery", href: "/gallery" },
+  { name: "About Us", href: "/about" },
   { name: "Contact", href: "/contact" },
   { name: "FAQ", href: "/faq" },
 ];
