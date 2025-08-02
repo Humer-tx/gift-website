@@ -30,7 +30,6 @@ const navLinks = [
   { name: "Gallery", href: "/gallery" },
   { name: "Contact", href: "/contact" },
   { name: "FAQ", href: "/faq" },
-  { name: "Admin", href: "/admin"},
 ];
 
 export function Header() {
