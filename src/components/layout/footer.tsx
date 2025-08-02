@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { Facebook, Instagram, Sparkles, Twitter } from "lucide-react";
+import { Facebook, Instagram, Twitter } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { LogoIcon } from "../logo-icon";
 
 export function Footer() {
   const socialLinks = [
@@ -22,7 +23,7 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div className="md:col-span-1">
             <Link href="/" className="flex items-center gap-2 font-bold !font-headline text-xl">
-              <Sparkles className="h-8 w-8 text-primary" />
+              <LogoIcon className="h-8 w-8 text-primary" />
               Gift Auto
             </Link>
             <p className="mt-2 text-muted-foreground">A Gift of Clean – Renewed by Grace.</p>

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Menu, Sparkles, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
+import { LogoIcon } from "../logo-icon";
 
 const navLinks = [
   { name: "Home", href: "/" },
@@ -77,7 +78,7 @@ export function Header() {
       <div className="container flex h-16 items-center">
         <div className="mr-4 flex items-center">
           <Link href="/" className="flex items-center gap-2 font-bold !font-headline text-lg">
-            <Sparkles className="h-6 w-6 text-primary" />
+            <LogoIcon className="h-8 w-8 text-primary" />
             Gift Auto
           </Link>
         </div>
@@ -105,7 +106,7 @@ export function Header() {
               <div className="flex flex-col h-full">
                 <div className="flex justify-between items-center mb-8">
                   <Link href="/" className="flex items-center gap-2 font-bold !font-headline text-lg">
-                    <Sparkles className="h-6 w-6 text-primary" />
+                    <LogoIcon className="h-8 w-8 text-primary" />
                     Gift Auto
                   </Link>
                   <Button variant="ghost" size="icon" onClick={() => setIsMobileMenuOpen(false)}>
