@@ -84,9 +84,6 @@ export function Header() {
         </nav>
 
         <div className="flex items-center justify-end gap-2" style={{minWidth: '180px'}}>
-          <Button asChild className="hidden sm:inline-flex rounded-full">
-            <Link href="/booking">Book Now</Link>
-          </Button>
           <Button asChild variant="outline" className="hidden sm:inline-flex rounded-full">
             <Link href="/login">Login</Link>
           </Button>
@@ -113,9 +110,6 @@ export function Header() {
                   {renderNavLinks(true)}
                 </nav>
                 <div className="mt-auto flex flex-col gap-2">
-                  <Button asChild className="rounded-full w-full">
-                    <Link href="/booking">Book Now</Link>
-                  </Button>
                   <Button asChild variant="outline" className="rounded-full w-full">
                     <Link href="/login">Login</Link>
                   </Button>
