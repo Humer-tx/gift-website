@@ -50,7 +50,7 @@ export default function PricingPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
         {plans.map(plan => (
-          <Card key={plan.name} className={`flex flex-col rounded-xl shadow-lg ${plan.popular ? 'border-primary border-2' : ''}`}>
+          <Card key={plan.name} className={`flex flex-col rounded-xl shadow-lg transform hover:-translate-y-1 transition-transform duration-300 ease-in-out hover:shadow-xl ${plan.popular ? 'border-primary border-2' : ''}`}>
             {plan.popular && <div className="text-center py-1 bg-primary text-primary-foreground font-semibold rounded-t-lg">Most Popular</div>}
             <CardHeader>
               <CardTitle className="text-3xl">{plan.name}</CardTitle>
