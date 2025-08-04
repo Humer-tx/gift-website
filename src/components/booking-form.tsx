@@ -18,7 +18,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
 
-const bookingSchema = z.object({
+const baseBookingSchema = z.object({
   serviceType: z.string({ required_error: "Please select a service." }),
   bookingDate: z.date({ required_error: "A date is required." }),
   bookingTime: z.string({ required_error: "A time is required." }),
@@ -30,12 +30,14 @@ const bookingSchema = z.object({
   cardNumber: z.string().optional(),
   cardExpiry: z.string().optional(),
   cardCVC: z.string().optional(),
-}).superRefine((data, ctx) => {
+});
+
+const bookingSchema = baseBookingSchema.superRefine((data, ctx) => {
     // This is a placeholder for conditional validation based on payment method in a real app.
     // For this implementation, the validation happens in the `onSubmit` logic.
 });
 
-type BookingFormValues = z.infer<typeof bookingSchema>;
+type BookingFormValues = z.infer<typeof baseBookingSchema>;
 
 const timeSlots = ["08:00 AM", "10:00 AM", "12:00 PM", "02:00 PM", "04:00 PM"];
 
@@ -117,7 +119,7 @@ export function BookingForm() {
   }
   
   // We need to update the Zod schema for payment step validation
-  const paymentSchema = bookingSchema.extend({
+  const paymentSchema = baseBookingSchema.extend({
       cardName: z.string().min(2, "Name on card is required."),
       cardNumber: z.string().regex(/^(?:\d{4} ?){4}$/, "Please enter a valid 16-digit card number."),
       cardExpiry: z.string().regex(/^(0[1-9]|1[0-2])\/?([0-9]{2})$/, "Please use MM/YY format."),
