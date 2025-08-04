@@ -177,7 +177,6 @@ export default function Home() {
         <div className="container mx-auto px-4">
           <h2 className="text-center text-3xl md:text-4xl font-bold mb-12">How It Works</h2>
           <div className="relative grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
-             <div className="absolute top-1/2 left-0 w-full h-0.5 bg-border hidden md:block"></div>
             {howItWorksSteps.map((step) => (
               <div key={step.step} className="flex flex-col items-center z-10">
                 <div className="flex items-center justify-center w-16 h-16 rounded-full bg-primary text-primary-foreground font-bold text-2xl border-4 border-background mb-4">
