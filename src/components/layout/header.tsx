@@ -91,18 +91,18 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container flex h-20 items-center">
-        <div className="flex-1 md:flex-none">
+      <div className="container flex h-20 items-center justify-between">
+        <div className="flex items-center" style={{ flex: '1 0 0' }}>
           <Link href="/" className="flex items-center">
             <Image src="https://github.com/Sapareux07/pics/blob/main/Group%201.png?raw=true" alt="Logo" width={160} height={40} className="h-auto w-auto" />
           </Link>
         </div>
         
-        <nav className="hidden md:flex flex-1 items-center justify-center gap-6 text-sm">
+        <nav className="hidden md:flex items-center justify-center gap-6 text-sm">
           {renderNavLinks()}
         </nav>
 
-        <div className="flex flex-1 items-center justify-end gap-2">
+        <div className="flex items-center justify-end gap-2" style={{ flex: '1 0 0' }}>
           {isLoggedIn ? (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
