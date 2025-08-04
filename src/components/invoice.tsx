@@ -26,8 +26,8 @@ export const Invoice = React.forwardRef<HTMLDivElement, InvoiceProps>(({ data, s
   const invoiceNumber = `INV-${new Date().getTime()}`;
 
   return (
-    <div ref={ref} className="p-8 bg-white text-black font-sans">
-      <Card className="w-[800px] mx-auto border-none shadow-none">
+    <div ref={ref} className="p-8 bg-white font-sans">
+      <Card className="w-[800px] mx-auto border-none shadow-none bg-white text-black">
         <CardHeader className="p-8">
           <div className="flex justify-between items-start">
             <div>
