@@ -1,9 +1,11 @@
+
 "use client";
 
 import Link from "next/link";
 import Image from "next/image";
-import { useState } from "react";
-import { Menu, X } from "lucide-react";
+import { useState, useEffect } from "react";
+import { Menu, X, User } from "lucide-react";
+import { usePathname } from 'next/navigation'
 
 import { Button } from "@/components/ui/button";
 import {
@@ -11,9 +13,13 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
+  DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
+import { logout } from "@/app/login/actions";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+
 
 const navLinks = [
   { 
@@ -34,6 +40,19 @@ const navLinks = [
 
 export function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const pathname = usePathname();
+
+  useEffect(() => {
+    // This is a simple way to check for a cookie on the client side.
+    // In a real app, you'd manage this as part of a proper auth context.
+    const loggedIn = document.cookie.includes('isLoggedIn=true');
+    setIsLoggedIn(loggedIn);
+  }, [pathname]); // Rerun on path change to update login status
+
+  const handleLogout = async () => {
+    await logout();
+  };
 
   const NavLink = ({ href, children, className }: { href: string; children: React.ReactNode; className?: string }) => (
     <Link
@@ -50,7 +69,7 @@ export function Header() {
       link.dropdown ? (
         <DropdownMenu key={link.name}>
           <DropdownMenuTrigger asChild>
-            <Button variant="ghost" className="text-sm font-medium hover:text-primary px-0 sm:px-3">
+            <Button variant="ghost" className={cn("text-sm font-medium hover:text-primary px-0 sm:px-3", isMobile && "w-full justify-start py-2 text-lg")}>
               {link.name}
             </Button>
           </DropdownMenuTrigger>
@@ -84,9 +103,30 @@ export function Header() {
         </nav>
 
         <div className="flex items-center justify-end gap-2" style={{minWidth: '180px'}}>
-          <Button asChild variant="outline" className="hidden sm:inline-flex rounded-full">
-            <Link href="/login">Login</Link>
-          </Button>
+          {isLoggedIn ? (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" className="relative h-10 w-10 rounded-full">
+                  <Avatar>
+                    <AvatarFallback><User /></AvatarFallback>
+                  </Avatar>
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuItem asChild>
+                  <Link href="/admin">Admin</Link>
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem onClick={handleLogout} className="cursor-pointer">
+                  Log out
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          ) : (
+            <Button asChild variant="outline" className="hidden sm:inline-flex rounded-full">
+              <Link href="/login">Login</Link>
+            </Button>
+          )}
 
           <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
             <SheetTrigger asChild className="md:hidden">
@@ -110,9 +150,11 @@ export function Header() {
                   {renderNavLinks(true)}
                 </nav>
                 <div className="mt-auto flex flex-col gap-2">
-                  <Button asChild variant="outline" className="rounded-full w-full">
-                    <Link href="/login">Login</Link>
-                  </Button>
+                  {!isLoggedIn && (
+                    <Button asChild variant="outline" className="rounded-full w-full" onClick={() => setIsMobileMenuOpen(false)}>
+                      <Link href="/login">Login</Link>
+                    </Button>
+                  )}
                 </div>
               </div>
             </SheetContent>
