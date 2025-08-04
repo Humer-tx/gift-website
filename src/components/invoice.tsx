@@ -31,7 +31,8 @@ export const Invoice = React.forwardRef<HTMLDivElement, InvoiceProps>(({ data, s
         <CardHeader className="p-8">
           <div className="flex justify-between items-start">
             <div>
-              <Image src="https://github.com/Sapareux07/pics/blob/main/Group%201.png?raw=true" alt="Logo" width={200} height={50} />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="https://github.com/Sapareux07/pics/blob/main/Group%201.png?raw=true" alt="Logo" style={{ width: '200px', height: 'auto' }} />
               <p className="text-sm text-gray-600 mt-2">
                 123 Clean Street, Portland, OR, 97201<br />
                 (503) 555-1234<br />
