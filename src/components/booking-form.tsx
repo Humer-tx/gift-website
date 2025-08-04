@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useSearchParams } from 'next/navigation'
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -17,6 +17,9 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
+import { Invoice } from "./invoice";
+import jsPDF from 'jspdf';
+import html2canvas from 'html2canvas';
 
 const baseBookingSchema = z.object({
   serviceType: z.string({ required_error: "Please select a service." }),
@@ -41,12 +44,20 @@ type BookingFormValues = z.infer<typeof baseBookingSchema>;
 
 const timeSlots = ["08:00 AM", "10:00 AM", "12:00 PM", "02:00 PM", "04:00 PM"];
 
+const servicePrices: Record<string, number> = {
+  auto: 199,
+  house: 189,
+  combo: 350,
+};
+
 export function BookingForm() {
   const [step, setStep] = useState(1);
   const [paymentMethod, setPaymentMethod] = useState<"card" | "paypal" | null>(null);
+  const [bookingData, setBookingData] = useState<BookingFormValues | null>(null);
   const { toast } = useToast();
   const searchParams = useSearchParams()
   const service = searchParams.get('service');
+  const invoiceRef = useRef<HTMLDivElement>(null);
 
   const form = useForm<BookingFormValues>({
     resolver: zodResolver(refinedBookingSchema),
@@ -115,6 +126,7 @@ export function BookingForm() {
     }
     
     console.log("Booking submitted:", data);
+    setBookingData(data);
     setStep(5); // Move to confirmation page
   }
   
@@ -141,6 +153,21 @@ export function BookingForm() {
     return () => subscription.unsubscribe();
   }, [form, formWithPayment]);
 
+  const handleDownloadInvoice = async () => {
+    const invoiceElement = invoiceRef.current;
+    if (!invoiceElement) return;
+
+    const canvas = await html2canvas(invoiceElement, {
+      scale: 2,
+    });
+    const imgData = canvas.toDataURL('image/png');
+    const pdf = new jsPDF('p', 'px', 'a4');
+    const pdfWidth = pdf.internal.pageSize.getWidth();
+    const pdfHeight = (canvas.height * pdfWidth) / canvas.width;
+    
+    pdf.addImage(imgData, 'PNG', 0, 0, pdfWidth, pdfHeight);
+    pdf.save(`invoice-${bookingData?.name?.split(' ').join('-') || 'download'}.pdf`);
+  };
 
   return (
     <Card className="rounded-xl shadow-xl">
@@ -303,10 +330,13 @@ export function BookingForm() {
                         <Button asChild className="rounded-full" onClick={() => { form.reset(); formWithPayment.reset(); setStep(1); }}>
                             <a href="/">Back to Home</a>
                         </Button>
-                        <Button variant="outline" className="rounded-full">
+                        <Button type="button" variant="outline" className="rounded-full" onClick={handleDownloadInvoice}>
                             <Download className="mr-2 h-4 w-4" />
                             Download Invoice
                         </Button>
+                    </div>
+                    <div style={{ position: 'absolute', left: '-9999px', top: '-9999px' }}>
+                        {bookingData && <Invoice ref={invoiceRef} data={bookingData} servicePrice={servicePrices[bookingData.serviceType] || 0} />}
                     </div>
                 </div>
             )}
