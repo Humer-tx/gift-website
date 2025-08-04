@@ -143,7 +143,7 @@ export default function Home() {
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {services.map((service, index) => (
-              <Card key={index} className="text-center transform hover:-translate-y-2 transition-transform duration-300 ease-in-out shadow-lg hover:shadow-2xl rounded-xl animate-slide-in">
+              <Card key={index} className="text-center transform hover:-translate-y-2 transition-transform duration-300 ease-in-out shadow-lg hover:shadow-2xl rounded-xl animate-slide-in hover:border-primary">
                 <CardHeader className="items-center">
                   {service.icon}
                   <CardTitle className="text-2xl pt-4">{service.title}</CardTitle>
