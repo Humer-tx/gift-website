@@ -101,6 +101,9 @@ export default {
           'from': { transform: 'translateY(20px)', opacity: '0' },
           'to': { transform: 'translateY(0)', opacity: '1' },
         },
+        'scroll-slow': {
+          'to': { transform: 'translateX(calc(-50% - 1rem))' },
+        },
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
@@ -109,6 +112,7 @@ export default {
         'fade-in-down': 'fade-in-down 0.5s ease-out forwards',
         'fade-in-up': 'fade-in-up 0.5s ease-out forwards',
         'slide-in': 'slide-in 0.5s ease-out forwards',
+        'scroll-slow': 'scroll-slow 60s linear infinite',
       },
     },
   },

@@ -4,13 +4,6 @@ import { ArrowRight, Car, Home as HomeIcon, Sparkles, Star } from "lucide-react"
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from "@/components/ui/carousel";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 const services = [
@@ -201,38 +194,33 @@ export default function Home() {
       <section className="py-16 md:py-24 bg-card">
         <div className="container mx-auto px-4">
           <h2 className="text-center text-3xl md:text-4xl font-bold mb-12">What Our Clients Say</h2>
-          <Carousel
-            opts={{ align: "start", loop: true }}
-            className="w-full max-w-4xl mx-auto"
+          <div
+            className="group relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent_0,black_128px,black_calc(100%-128px),transparent_100%)]"
           >
-            <CarouselContent>
-              {testimonials.map((testimonial, index) => (
-                <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3">
-                  <div className="p-1">
-                    <Card className="h-full flex flex-col justify-between rounded-xl shadow-md">
-                      <CardContent className="p-6 flex flex-col items-center text-center">
-                        <Avatar className="w-20 h-20 mb-4 border-2 border-primary">
-                          <AvatarImage src={testimonial.photoUrl} alt={testimonial.name} data-ai-hint="person portrait" />
-                          <AvatarFallback>{testimonial.name.charAt(0)}</AvatarFallback>
-                        </Avatar>
-                        <div className="flex items-center mb-2">
-                          {Array(testimonial.rating).fill(0).map((_, i) => (
-                              <Star key={i} className="h-5 w-5 text-yellow-400 fill-yellow-400" />
-                          ))}
-                        </div>
-                        <p className="text-muted-foreground italic">"{testimonial.review}"</p>
-                      </CardContent>
-                      <CardHeader className="pt-0 items-center text-center">
-                        <CardTitle className="text-lg">{testimonial.name}</CardTitle>
-                      </CardHeader>
-                    </Card>
-                  </div>
-                </CarouselItem>
+            <div className="flex w-max animate-scroll-slow hover:[animation-play-state:paused]">
+              {[...testimonials, ...testimonials].map((testimonial, index) => (
+                <div key={index} className="w-[350px] flex-shrink-0 px-4">
+                  <Card className="h-full flex flex-col justify-between rounded-xl shadow-md">
+                    <CardContent className="p-6 flex flex-col items-center text-center">
+                      <Avatar className="w-20 h-20 mb-4 border-2 border-primary">
+                        <AvatarImage src={testimonial.photoUrl} alt={testimonial.name} data-ai-hint="person portrait" />
+                        <AvatarFallback>{testimonial.name.charAt(0)}</AvatarFallback>
+                      </Avatar>
+                      <div className="flex items-center mb-2">
+                        {Array(testimonial.rating).fill(0).map((_, i) => (
+                          <Star key={i} className="h-5 w-5 text-yellow-400 fill-yellow-400" />
+                        ))}
+                      </div>
+                      <p className="text-muted-foreground italic">"{testimonial.review}"</p>
+                    </CardContent>
+                    <CardHeader className="pt-0 items-center text-center">
+                      <CardTitle className="text-lg">{testimonial.name}</CardTitle>
+                    </CardHeader>
+                  </Card>
+                </div>
               ))}
-            </CarouselContent>
-            <CarouselPrevious className="hidden sm:flex"/>
-            <CarouselNext className="hidden sm:flex"/>
-          </Carousel>
+            </div>
+          </div>
         </div>
       </section>
 
