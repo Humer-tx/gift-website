@@ -1,6 +1,7 @@
+import { Suspense } from "react";
 import { BookingForm } from "@/components/booking-form";
 
-export default function BookingPage() {
+function BookingFormLoader() {
   return (
     <div className="container mx-auto px-4 py-16">
       <div className="text-center mb-12">
@@ -14,5 +15,13 @@ export default function BookingPage() {
         <BookingForm />
       </div>
     </div>
+  );
+}
+
+export default function BookingPage() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <BookingFormLoader />
+    </Suspense>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useSearchParams } from 'next/navigation'
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -33,12 +34,24 @@ const timeSlots = ["08:00 AM", "10:00 AM", "12:00 PM", "02:00 PM", "04:00 PM"];
 export function BookingForm() {
   const [step, setStep] = useState(1);
   const { toast } = useToast();
+  const searchParams = useSearchParams()
+  const service = searchParams.get('service');
 
   const form = useForm<BookingFormValues>({
     resolver: zodResolver(bookingSchema),
+    defaultValues: {
+        serviceType: service || "",
+    }
   });
 
-  const { formState, trigger, getValues } = form;
+  const { formState, trigger, getValues, setValue } = form;
+
+  useEffect(() => {
+    if (service) {
+      setValue("serviceType", service);
+    }
+  }, [service, setValue]);
+
 
   const nextStep = async () => {
     let fieldsToValidate: (keyof BookingFormValues)[] = [];

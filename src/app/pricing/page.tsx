@@ -14,6 +14,7 @@ const plans = [
   {
     name: "Basic",
     price: "$99+",
+    id: "auto",
     description: "For regular upkeep of your car or home.",
     features: ["Exterior Car Wash", "Interior Vacuum", "Standard House Clean (2hr)"],
     faq: { q: "Who is this for?", a: "Perfect for those who need a regular touch-up to keep things looking great." },
@@ -22,6 +23,7 @@ const plans = [
   {
     name: "Premium",
     price: "$199+",
+    id: "house",
     description: "Our most popular choice for a deep, restorative clean.",
     features: ["Premium Auto Detail", "Deep House Clean (4hr)", "Windows & Baseboards", "Faithful & Friendly Service"],
     faq: { q: "What's included?", a: "This package includes a full interior and exterior detail for one vehicle and a comprehensive deep clean for your home." },
@@ -30,6 +32,7 @@ const plans = [
   {
     name: "Combo",
     price: "20% Off",
+    id: "combo",
     description: "The ultimate package for a full refresh.",
     features: ["Premium Auto Detail", "Deep House Clean", "Save on both services!", "Priority Scheduling"],
     faq: { q: "How does the discount work?", a: "The 20% discount is applied to the total cost when you book both a premium auto and deep house clean together." },
@@ -66,7 +69,7 @@ export default function PricingPage() {
             </CardContent>
             <CardFooter className="flex-col items-stretch gap-4">
               <Button asChild className="w-full rounded-full" size="lg">
-                <Link href="/booking">Choose Plan</Link>
+                <Link href={`/booking?service=${plan.id}`}>Choose Plan</Link>
               </Button>
               <Accordion type="single" collapsible className="w-full">
                 <AccordionItem value="item-1">
