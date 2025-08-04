@@ -32,7 +32,7 @@ const baseBookingSchema = z.object({
   cardCVC: z.string().optional(),
 });
 
-const bookingSchema = baseBookingSchema.superRefine((data, ctx) => {
+const refinedBookingSchema = baseBookingSchema.superRefine((data, ctx) => {
     // This is a placeholder for conditional validation based on payment method in a real app.
     // For this implementation, the validation happens in the `onSubmit` logic.
 });
@@ -49,7 +49,7 @@ export function BookingForm() {
   const service = searchParams.get('service');
 
   const form = useForm<BookingFormValues>({
-    resolver: zodResolver(bookingSchema),
+    resolver: zodResolver(refinedBookingSchema),
     defaultValues: {
         serviceType: service || "",
         name: "",
@@ -127,7 +127,7 @@ export function BookingForm() {
   });
 
   const formWithPayment = useForm<BookingFormValues>({
-    resolver: zodResolver(paymentMethod === 'card' ? paymentSchema : bookingSchema),
+    resolver: zodResolver(paymentMethod === 'card' ? paymentSchema : refinedBookingSchema),
     defaultValues: form.getValues()
   });
 
@@ -196,7 +196,7 @@ export function BookingForm() {
                             </FormControl>
                           </PopoverTrigger>
                           <PopoverContent className="w-auto p-0" align="start">
-                            <Calendar mode="single" selected={field.value} onSelect={field.onChange} disabled={(date) => date < new Date() || date < new Date("1900-01-01")} initialFocus />
+                            <Calendar mode="single" selected={field.value} onSelect={field.onChange} disabled={(date) => date < new Date(new Date().setHours(0,0,0,0))} initialFocus />
                           </PopoverContent>
                         </Popover>
                         <FormMessage />
@@ -207,7 +207,7 @@ export function BookingForm() {
                     control={form.control}
                     name="bookingTime"
                     render={({ field }) => (
-                      <FormItem>
+                      <FormItem className="flex flex-col">
                         <FormLabel>Available Time Slots</FormLabel>
                         <Select onValueChange={field.onChange} defaultValue={field.value}>
                           <FormControl><SelectTrigger><SelectValue placeholder="Select a time" /></SelectTrigger></FormControl>
