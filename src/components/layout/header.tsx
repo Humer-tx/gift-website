@@ -19,6 +19,7 @@ import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 import { logout } from "@/app/login/actions";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { ThemeToggle } from "../theme-toggle";
 
 
 const navLinks = [
@@ -103,6 +104,7 @@ export function Header() {
         </nav>
 
         <div className="flex items-center justify-end gap-2" style={{ flex: '1 0 0' }}>
+          <ThemeToggle />
           {isLoggedIn ? (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
