@@ -1,6 +1,7 @@
 "use server";
 
 import { z } from "zod";
+import { redirect } from 'next/navigation'
 
 const loginSchema = z.object({
   email: z.string().email(),
@@ -24,7 +25,5 @@ export async function login(formData: FormData) {
 
   // For this example, we'll just log it.
   // In a real app you would redirect to a dashboard on success.
-  // redirect('/dashboard');
-  
-  return { success: true };
+  redirect('/');
 }
