@@ -8,7 +8,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { cn } from "@/lib/utils";
 import { format } from "date-fns";
-import { Calendar as CalendarIcon, CheckCircle, CreditCard } from "lucide-react";
+import { Calendar as CalendarIcon, CheckCircle, CreditCard, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import { Input } from "@/components/ui/input";
@@ -299,9 +299,15 @@ export function BookingForm() {
                     <CheckCircle className="h-24 w-24 text-green-500 mx-auto mb-4" />
                     <h3 className="text-2xl font-bold">Thank You!</h3>
                     <p className="text-muted-foreground mt-2">Your booking is complete. We look forward to serving you!</p>
-                    <Button asChild className="mt-6 rounded-full" onClick={() => { form.reset(); formWithPayment.reset(); setStep(1); }}>
-                        <a href="/">Back to Home</a>
-                    </Button>
+                    <div className="mt-6 flex flex-col sm:flex-row gap-4 justify-center">
+                        <Button asChild className="rounded-full" onClick={() => { form.reset(); formWithPayment.reset(); setStep(1); }}>
+                            <a href="/">Back to Home</a>
+                        </Button>
+                        <Button variant="outline" className="rounded-full">
+                            <Download className="mr-2 h-4 w-4" />
+                            Download Invoice
+                        </Button>
+                    </div>
                 </div>
             )}
 
