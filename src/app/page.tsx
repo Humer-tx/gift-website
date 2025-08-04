@@ -71,6 +71,48 @@ const testimonials = [
     review: "We got the combo deal, and it was worth every penny. Professional, thorough, and all done with such a positive spirit. We'll be returning customers!",
     rating: 5,
   },
+  {
+    name: "Emily T.",
+    photoUrl: "https://placehold.co/100x100",
+    review: "Great job on my SUV. It was a mess after a road trip with the kids. They got it looking almost new. A bit pricey but the quality is there.",
+    rating: 4,
+  },
+  {
+    name: "Robert G.",
+    photoUrl: "https://placehold.co/100x100",
+    review: "I scheduled a deep clean before my parents visited and I was blown away. They didn't miss a single spot. Very trustworthy and professional crew.",
+    rating: 5,
+  },
+  {
+    name: "Maria C.",
+    photoUrl: "https://placehold.co/100x100",
+    review: "The interior detailing is magical. All the coffee stains and kid messes are gone. The car smells amazing. Thank you, Grace!",
+    rating: 5,
+  },
+  {
+    name: "Kevin H.",
+    photoUrl: "https://placehold.co/100x100",
+    review: "They are so accommodating with scheduling. I book them for regular house cleaning and my home has never been more consistently tidy. A true blessing.",
+    rating: 5,
+  },
+  {
+    name: "Jessica L.",
+    photoUrl: "https://placehold.co/100x100",
+    review: "My car's paint was dull and swirled. The paint correction service worked wonders. It looks better than when I bought it!",
+    rating: 5,
+  },
+  {
+    name: "The Miller Family",
+    photoUrl: "https://placehold.co/100x100",
+    review: "We used them for a move-out clean and got our full deposit back. The place was spotless. Cannot thank them enough for their hard work.",
+    rating: 5,
+  },
+  {
+    name: "Daniel B.",
+    photoUrl: "https://placehold.co/100x100",
+    review: "A fantastic, reliable service with a heart for what they do. You can tell they care about their clients and their work. Truly a 'gift'!",
+    rating: 5,
+  },
 ];
 
 export default function Home() {
