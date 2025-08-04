@@ -65,7 +65,7 @@ export function BookingForm() {
     <Card className="rounded-xl shadow-xl">
       <CardHeader>
         <CardTitle className="text-2xl md:text-3xl">
-          {step === 1 && "1. Select Service &amp; Time"}
+          {step === 1 && "1. Select Service & Time"}
           {step === 2 && "2. Your Details"}
           {step === 3 && "3. Confirm Booking"}
           {step === 4 && "Booking Confirmed!"}
@@ -114,7 +114,7 @@ export function BookingForm() {
                             </FormControl>
                           </PopoverTrigger>
                           <PopoverContent className="w-auto p-0" align="start">
-                            <Calendar mode="single" selected={field.value} onSelect={field.onChange} disabled={(date) => date &lt; new Date() || date &lt; new Date("1900-01-01")} initialFocus />
+                            <Calendar mode="single" selected={field.value} onSelect={field.onChange} disabled={(date) => date < new Date() || date < new Date("1900-01-01")} initialFocus />
                           </PopoverContent>
                         </Popover>
                         <FormMessage />
@@ -184,9 +184,9 @@ export function BookingForm() {
             )}
 
             <div className="flex justify-between items-center pt-4">
-              {step > 1 && step &lt; 4 && <Button type="button" variant="outline" onClick={prevStep} className="rounded-full">Go Back</Button>}
+              {step > 1 && step < 4 && <Button type="button" variant="outline" onClick={prevStep} className="rounded-full">Go Back</Button>}
               <div />
-              {step &lt; 3 && <Button type="button" onClick={nextStep} className="rounded-full">Next Step</Button>}
+              {step < 3 && <Button type="button" onClick={nextStep} className="rounded-full">Next Step</Button>}
               {step === 3 && <Button type="submit" className="rounded-full">Confirm Booking</Button>}
             </div>
           </form>
