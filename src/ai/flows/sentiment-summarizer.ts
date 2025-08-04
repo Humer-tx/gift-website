@@ -38,7 +38,7 @@ Reviews:
 - {{{this}}}
 {{/each}}
 
-Output the summary, the total number of 5-star reviews, and the average score.`,,
+Output the summary, the total number of 5-star reviews, and the average score.`,
 });
 
 const sentimentSummarizerFlow = ai.defineFlow(
