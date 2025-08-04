@@ -8,7 +8,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { cn } from "@/lib/utils";
 import { format } from "date-fns";
-import { Calendar as CalendarIcon, CheckCircle } from "lucide-react";
+import { Calendar as CalendarIcon, CheckCircle, CreditCard } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import { Input } from "@/components/ui/input";
@@ -26,6 +26,10 @@ const bookingSchema = z.object({
   email: z.string().email(),
   phone: z.string().min(10, "Please enter a valid phone number."),
   address: z.string().min(5, "Please enter a valid address."),
+  cardName: z.string().optional(),
+  cardNumber: z.string().optional(),
+  cardExpiry: z.string().optional(),
+  cardCVC: z.string().optional(),
 });
 
 type BookingFormValues = z.infer<typeof bookingSchema>;
@@ -34,6 +38,7 @@ const timeSlots = ["08:00 AM", "10:00 AM", "12:00 PM", "02:00 PM", "04:00 PM"];
 
 export function BookingForm() {
   const [step, setStep] = useState(1);
+  const [paymentMethod, setPaymentMethod] = useState<"card" | "paypal" | null>(null);
   const { toast } = useToast();
   const searchParams = useSearchParams()
   const service = searchParams.get('service');
@@ -65,10 +70,20 @@ export function BookingForm() {
       fieldsToValidate = ["serviceType", "bookingDate", "bookingTime"];
     } else if (step === 2) {
       fieldsToValidate = ["name", "email", "phone", "address"];
+    } else if (step === 4 && paymentMethod === 'card') {
+        fieldsToValidate = ["cardName", "cardNumber", "cardExpiry", "cardCVC"];
     }
 
     const isValid = await trigger(fieldsToValidate);
     if (isValid) {
+        if (step === 4 && !paymentMethod) {
+            toast({
+                title: "Payment Method",
+                description: "Please select a payment method.",
+                variant: "destructive"
+            });
+            return;
+        }
       setStep(step + 1);
     }
   };
@@ -77,7 +92,7 @@ export function BookingForm() {
 
   function onSubmit(data: BookingFormValues) {
     console.log("Booking submitted:", data);
-    nextStep();
+    setStep(5);
   }
 
   return (
@@ -87,10 +102,11 @@ export function BookingForm() {
           {step === 1 && "1. Select Service & Time"}
           {step === 2 && "2. Your Details"}
           {step === 3 && "3. Confirm Booking"}
-          {step === 4 && "Booking Confirmed!"}
+          {step === 4 && "4. Payment"}
+          {step === 5 && "Booking Confirmed!"}
         </CardTitle>
         <CardDescription>
-          {step === 4 ? "We've sent a confirmation to your email." : "Follow the steps to complete your booking."}
+          {step === 5 ? "We've sent a confirmation to your email." : "Follow the steps to complete your booking."}
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -187,11 +203,51 @@ export function BookingForm() {
                   <p><strong>Email:</strong> {getValues("email")}</p>
                   <p><strong>Address:</strong> {getValues("address")}</p>
                 </div>
-                <p className="text-sm text-muted-foreground">Payment details will be confirmed after booking. By clicking "Confirm Booking", you agree to our terms of service.</p>
+                <p className="text-sm text-muted-foreground">By clicking "Proceed to Payment", you agree to our terms of service.</p>
               </div>
             )}
             
             {step === 4 && (
+                <div className="space-y-6 animate-fade-in">
+                    <div className="grid grid-cols-2 gap-4">
+                        <Button variant={paymentMethod === 'card' ? 'default' : 'outline'} onClick={() => setPaymentMethod('card')}>
+                            <CreditCard className="mr-2 h-4 w-4" /> Pay with Card
+                        </Button>
+                        <Button variant={paymentMethod === 'paypal' ? 'default' : 'outline'} onClick={() => setPaymentMethod('paypal')}>
+                            <svg className="mr-2 h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M7.343 3.407a1 1 0 00-.785.378L2.003 10.35a1 1 0 00-.17.632l-1.07 7.494a1 1 0 00.999 1.121h5.056a1 1 0 00.98-.804l.54-3.784a1 1 0 01.98-.804h2.468a1 1 0 00.98-.804l.82-5.742a1 1 0 00-.98-.1.972l-3.32.83a1 1 0 01-1.226-.74l-.99-6.931zm10.354 5.253a1 1 0 00-.98.804l-.82 5.742a1 1 0 00.98.1.972l3.32-.83a1 1 0 00.785-1.18l-1.07-7.494a1 1 0 00-.999-1.121h-5.056a1 1 0 00-.98.804l-.54 3.784a1 1 0 01-.98.804H9.434a1 1 0 00-.98.804l-.16.1.82-5.742a1 1 0 01.98-.804h5.742a1 1 0 01.98.804z" />
+                            </svg>
+                             PayPal
+                        </Button>
+                    </div>
+
+                    {paymentMethod === 'card' && (
+                        <div className="space-y-4 border p-4 rounded-md">
+                            <FormField name="cardName" control={form.control} render={({ field }) => (
+                                <FormItem><FormLabel>Name on Card</FormLabel><FormControl><Input placeholder="John Doe" {...field} /></FormControl><FormMessage /></FormItem>
+                            )} />
+                            <FormField name="cardNumber" control={form.control} render={({ field }) => (
+                                <FormItem><FormLabel>Card Number</FormLabel><FormControl><Input placeholder="•••• •••• •••• ••••" {...field} /></FormControl><FormMessage /></FormItem>
+                            )} />
+                            <div className="grid grid-cols-2 gap-4">
+                                <FormField name="cardExpiry" control={form.control} render={({ field }) => (
+                                    <FormItem><FormLabel>Expiry (MM/YY)</FormLabel><FormControl><Input placeholder="MM/YY" {...field} /></FormControl><FormMessage /></FormItem>
+                                )} />
+                                <FormField name="cardCVC" control={form.control} render={({ field }) => (
+                                    <FormItem><FormLabel>CVC</FormLabel><FormControl><Input placeholder="123" {...field} /></FormControl><FormMessage /></FormItem>
+                                )} />
+                            </div>
+                        </div>
+                    )}
+                    {paymentMethod === 'paypal' && (
+                        <div className="text-center p-8 border rounded-md">
+                            <p className="text-muted-foreground">You will be redirected to PayPal to complete your payment.</p>
+                        </div>
+                    )}
+                </div>
+            )}
+
+            {step === 5 && (
                 <div className="text-center py-8 animate-fade-in">
                     <CheckCircle className="h-24 w-24 text-green-500 mx-auto mb-4" />
                     <h3 className="text-2xl font-bold">Thank You!</h3>
@@ -203,10 +259,11 @@ export function BookingForm() {
             )}
 
             <div className="flex justify-between items-center pt-4">
-              {step > 1 && step < 4 && <Button type="button" variant="outline" onClick={prevStep} className="rounded-full">Go Back</Button>}
+              {step > 1 && step < 5 && <Button type="button" variant="outline" onClick={prevStep} className="rounded-full">Go Back</Button>}
               <div />
               {step < 3 && <Button type="button" onClick={nextStep} className="rounded-full">Next Step</Button>}
-              {step === 3 && <Button type="submit" className="rounded-full">Confirm Booking</Button>}
+              {step === 3 && <Button type="button" onClick={nextStep} className="rounded-full">Proceed to Payment</Button>}
+              {step === 4 && <Button type="submit" className="rounded-full">Confirm Booking</Button>}
             </div>
           </form>
         </Form>
