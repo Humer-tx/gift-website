@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect } from "react";
@@ -41,6 +42,11 @@ export function BookingForm() {
     resolver: zodResolver(bookingSchema),
     defaultValues: {
         serviceType: service || "",
+        name: "",
+        email: "",
+        phone: "",
+        address: "",
+        bookingTime: "",
     }
   });
 
@@ -176,7 +182,7 @@ export function BookingForm() {
                 <h3 className="text-lg font-semibold">Booking Summary</h3>
                 <div className="p-4 border rounded-md bg-muted/50 space-y-2">
                   <p><strong>Service:</strong> {getValues("serviceType")}</p>
-                  <p><strong>Date:</strong> {format(getValues("bookingDate"), "PPP")} at {getValues("bookingTime")}</p>
+                  <p><strong>Date:</strong> {getValues("bookingDate") ? format(getValues("bookingDate"), "PPP") : 'N/A'} at {getValues("bookingTime")}</p>
                   <p><strong>Name:</strong> {getValues("name")}</p>
                   <p><strong>Email:</strong> {getValues("email")}</p>
                   <p><strong>Address:</strong> {getValues("address")}</p>
