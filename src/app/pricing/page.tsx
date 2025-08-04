@@ -48,7 +48,7 @@ export default function PricingPage() {
         <p className="mt-4 text-lg text-muted-foreground">Transparent pricing for a priceless clean.</p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
         {plans.map(plan => (
           <Card key={plan.name} className={`flex flex-col rounded-xl shadow-lg ${plan.popular ? 'border-primary border-2' : ''}`}>
             {plan.popular && <div className="text-center py-1 bg-primary text-primary-foreground font-semibold rounded-t-lg">Most Popular</div>}
