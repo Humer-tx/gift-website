@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -111,6 +112,10 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
             </SheetContent>
           </Sheet>
           <div className="relative ml-auto flex-1 md:grow-0" />
+          <Button size="icon" variant="ghost">
+            <Bell className="h-5 w-5" />
+            <span className="sr-only">Notifications</span>
+          </Button>
           <ThemeToggle />
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
