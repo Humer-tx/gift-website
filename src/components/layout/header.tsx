@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useState, useEffect } from "react";
 import { Menu, X, User } from "lucide-react";
-import { usePathname } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 
 import { Button } from "@/components/ui/button";
 import {
@@ -42,6 +42,7 @@ export function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const pathname = usePathname();
+  const router = useRouter();
 
   useEffect(() => {
     // This is a simple way to check for a cookie on the client side.
@@ -52,6 +53,7 @@ export function Header() {
 
   const handleLogout = async () => {
     await logout();
+    router.refresh(); // Force a refresh to re-check auth state and redirect
   };
 
   const NavLink = ({ href, children, className }: { href: string; children: React.ReactNode; className?: string }) => (
