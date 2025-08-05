@@ -18,7 +18,8 @@ import {
   Tag,
   Users2,
   Wallet,
-  FileText
+  FileText,
+  CreditCard
 } from "lucide-react";
 
 import {
@@ -43,7 +44,7 @@ const navLinks = [
   { href: "/admin/customers", label: "Customers", icon: <Users2 className="h-4 w-4" /> },
   { href: "/admin/staff", label: "Staff", icon: <Users2 className="h-4 w-4" /> },
   { href: "/admin/services", label: "Services", icon: <Package className="h-4 w-4" /> },
-  { href: "/admin/payments", label: "Payments", icon: <Wallet className="h-4 w-4" /> },
+  { href: "/admin/payments", label: "Payments", icon: <CreditCard className="h-4 w-4" /> },
   { href: "/admin/reviews", label: "Reviews", icon: <Star className="h-4 w-4" /> },
   { href: "/admin/content", label: "Content", icon: <FileText className="h-4 w-4" /> },
   { href: "/admin/reports", label: "Reports", icon: <LineChart className="h-4 w-4" /> },
@@ -169,3 +170,5 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
     </div>
   );
 }
+
+    
