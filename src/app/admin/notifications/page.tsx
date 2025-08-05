@@ -8,7 +8,6 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Input } from "@/components/ui/input";
 import { Bell, Search, UserPlus, CreditCard, Trash2, Package, Check, Eye, MessageSquare, FileText, Download } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 const notifications = [
   {
@@ -71,7 +70,22 @@ const notifications = [
 type Notification = typeof notifications[0];
 
 export default function NotificationsPage() {
-    const [filter, setFilter] = React.useState("all");
+    const [typeFilter, setTypeFilter] = React.useState("all");
+    const [readStatus, setReadStatus] = React.useState("all");
+    const [searchTerm, setSearchTerm] = React.useState("");
+
+    const filteredNotifications = React.useMemo(() => {
+        return notifications.filter(notification => {
+            const typeMatch = typeFilter === 'all' || notification.type.toLowerCase().replace(' ', '-') === typeFilter;
+            const readMatch = readStatus === 'all' || (readStatus === 'read' && notification.read) || (readStatus === 'unread' && !notification.read);
+            const searchMatch = searchTerm === '' ||
+                notification.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                notification.description.toLowerCase().includes(searchTerm.toLowerCase());
+            
+            return typeMatch && readMatch && searchMatch;
+        });
+    }, [typeFilter, readStatus, searchTerm]);
+
 
     const getPriorityBadge = (priority: string) => {
         switch (priority) {
@@ -117,22 +131,22 @@ export default function NotificationsPage() {
             <div className="flex flex-col sm:flex-row gap-4 pt-4">
                 <div className="relative flex-1">
                     <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-                    <Input placeholder="Search notifications..." className="pl-8 w-full" />
+                    <Input placeholder="Search notifications..." className="pl-8 w-full" value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} />
                 </div>
-                 <Select value={filter} onValueChange={setFilter}>
+                 <Select value={typeFilter} onValueChange={setTypeFilter}>
                     <SelectTrigger className="w-full sm:w-[200px]">
                         <SelectValue placeholder="Filter by type" />
                     </SelectTrigger>
                     <SelectContent>
                         <SelectItem value="all">All Types</SelectItem>
-                        <SelectItem value="booking">New Booking</SelectItem>
+                        <SelectItem value="new-booking">New Booking</SelectItem>
                         <SelectItem value="payment">Payment</SelectItem>
                         <SelectItem value="cancellation">Cancellation</SelectItem>
-                        <SelectItem value="staff">Staff Update</SelectItem>
+                        <SelectItem value="staff-update">Staff Update</SelectItem>
                         <SelectItem value="inventory">Inventory</SelectItem>
                     </SelectContent>
                 </Select>
-                 <Select defaultValue="all">
+                 <Select value={readStatus} onValueChange={setReadStatus}>
                     <SelectTrigger className="w-full sm:w-[200px]">
                         <SelectValue placeholder="Filter by read status" />
                     </SelectTrigger>
@@ -146,7 +160,7 @@ export default function NotificationsPage() {
         </CardHeader>
         <CardContent>
             <div className="space-y-4">
-                {notifications.map((item: Notification) => (
+                {filteredNotifications.map((item: Notification) => (
                     <div key={item.id} className={`flex items-start gap-4 p-4 rounded-lg border ${!item.read ? 'bg-muted/50' : 'bg-background'}`}>
                         <div className="p-2 bg-muted rounded-full">{item.icon}</div>
                         <div className="flex-1">
