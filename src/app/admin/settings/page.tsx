@@ -218,6 +218,24 @@ export default function SettingsPage() {
                 </DialogFooter>
               </DialogContent>
            </Dialog>
+            <Card>
+              <CardHeader>
+                <CardTitle>User Roles & Permissions</CardTitle>
+                <CardDescription>Control what different users can see and do in the admin panel.</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <h4 className="font-semibold mb-2">What it does:</h4>
+                <p className="text-sm text-muted-foreground mb-4">Controls who can access which parts of the system.</p>
+                <h4 className="font-semibold mb-2">Features:</h4>
+                <ul className="list-disc pl-5 text-sm text-muted-foreground space-y-1">
+                  <li>Create Roles (Admin, Manager, Staff, Viewer)</li>
+                  <li>Set Permissions (e.g., can view bookings but not edit payments)</li>
+                  <li>Assign Roles to Users</li>
+                  <li>Audit Logs (see who made changes in the system)</li>
+                  <li>Ability to temporarily disable user accounts</li>
+                </ul>
+              </CardContent>
+            </Card>
         </TabsContent>
 
       </Tabs>
