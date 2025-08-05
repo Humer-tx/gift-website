@@ -35,6 +35,7 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "../theme-toggle";
 import { Avatar, AvatarFallback } from "../ui/avatar";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../ui/card";
 
 const navLinks = [
   { href: "/admin", label: "Dashboard", icon: <Home className="h-4 w-4" /> },
@@ -112,10 +113,36 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
             </SheetContent>
           </Sheet>
           <div className="relative ml-auto flex-1 md:grow-0" />
-          <Button size="icon" variant="ghost">
-            <Bell className="h-5 w-5" />
-            <span className="sr-only">Notifications</span>
-          </Button>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button size="icon" variant="ghost">
+                <Bell className="h-5 w-5" />
+                <span className="sr-only">Notifications</span>
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-80">
+              <DropdownMenuLabel>Notifications</DropdownMenuLabel>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem>
+                <div className="flex flex-col">
+                  <p className="font-semibold">New Booking!</p>
+                  <p className="text-xs text-muted-foreground">John D. booked a Premium Detail.</p>
+                </div>
+              </DropdownMenuItem>
+              <DropdownMenuItem>
+                <div className="flex flex-col">
+                  <p className="font-semibold">Payment Received</p>
+                  <p className="text-xs text-muted-foreground">$199 from Jane S.</p>
+                </div>
+              </DropdownMenuItem>
+               <DropdownMenuSeparator />
+               <DropdownMenuItem asChild>
+                  <Link href="/admin/notifications" className="flex items-center justify-center">
+                    View All Notifications
+                  </Link>
+                </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
           <ThemeToggle />
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
