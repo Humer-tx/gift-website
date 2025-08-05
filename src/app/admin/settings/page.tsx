@@ -38,7 +38,6 @@ export default function SettingsPage() {
           <TabsTrigger value="payment">Payment Gateways</TabsTrigger>
           <TabsTrigger value="notifications">Email/SMS Templates</TabsTrigger>
           <TabsTrigger value="security">Security</TabsTrigger>
-          <TabsTrigger value="roles">User Roles</TabsTrigger>
         </TabsList>
 
         <TabsContent value="company">
@@ -219,31 +218,6 @@ export default function SettingsPage() {
                 </DialogFooter>
               </DialogContent>
            </Dialog>
-        </TabsContent>
-
-        <TabsContent value="roles">
-          <Card>
-            <CardHeader>
-              <CardTitle>User Roles & Permissions</CardTitle>
-              <CardDescription>Control what different users can see and do in the admin panel.</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div>
-                <h4 className="font-semibold">What it does:</h4>
-                <p className="text-muted-foreground">Controls who can access which parts of the system.</p>
-              </div>
-              <div>
-                <h4 className="font-semibold">Features:</h4>
-                <ul className="list-disc list-inside text-muted-foreground space-y-1">
-                  <li>Create Roles (Admin, Manager, Staff, Viewer)</li>
-                  <li>Set Permissions (e.g., can view bookings but not edit payments)</li>
-                  <li>Assign Roles to Users</li>
-                  <li>Audit Logs (see who made changes in the system)</li>
-                  <li>Ability to temporarily disable user accounts</li>
-                </ul>
-              </div>
-            </CardContent>
-          </Card>
         </TabsContent>
 
       </Tabs>
