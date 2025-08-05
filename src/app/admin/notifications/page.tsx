@@ -2,12 +2,14 @@
 "use client";
 
 import * as React from "react";
+import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
 import { Bell, Search, UserPlus, CreditCard, Trash2, Package, Check, Eye, MessageSquare, FileText, Download } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { useToast } from "@/hooks/use-toast";
 
 const notifications = [
   {
@@ -73,6 +75,8 @@ export default function NotificationsPage() {
     const [typeFilter, setTypeFilter] = React.useState("all");
     const [readStatus, setReadStatus] = React.useState("all");
     const [searchTerm, setSearchTerm] = React.useState("");
+    const router = useRouter();
+    const { toast } = useToast();
 
     const filteredNotifications = React.useMemo(() => {
         return notifications.filter(notification => {
@@ -115,6 +119,24 @@ export default function NotificationsPage() {
                 return null;
         }
     }
+
+    const handleActionClick = (action: string, item: Notification) => {
+        switch (action) {
+            case "View":
+            case "View Details":
+                router.push('/admin/bookings');
+                break;
+            case "View Invoice":
+                router.push('/admin/payments');
+                break;
+            default:
+                 toast({
+                    title: "Action Triggered",
+                    description: `Action: "${action}" on notification "${item.title}"`,
+                });
+                break;
+        }
+    };
 
   return (
     <div className="flex-1 space-y-4 p-4 md:p-8 pt-6">
@@ -174,7 +196,7 @@ export default function NotificationsPage() {
                             <p className="text-sm text-muted-foreground">{item.description}</p>
                              <div className="flex gap-2 mt-2">
                                 {item.actions.map(action => (
-                                    <Button key={action} variant="outline" size="sm">
+                                    <Button key={action} variant="outline" size="sm" onClick={() => handleActionClick(action, item)}>
                                         {getActionIcon(action)} {action}
                                     </Button>
                                 ))}
