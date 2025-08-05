@@ -33,5 +33,5 @@ export async function login(formData: FormData) {
 
 export async function logout() {
   cookies().delete('isLoggedIn');
-  redirect('/login');
+  redirect('/');
 }
