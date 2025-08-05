@@ -5,6 +5,7 @@ import { ArrowRight, Car, Home as HomeIcon, Sparkles, Star } from "lucide-react"
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { ScrollAnimation } from "@/components/scroll-animation";
 
 const services = [
   {
@@ -141,58 +142,66 @@ export default function Home() {
 
       <section id="services" className="py-16 md:py-24 bg-background">
         <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {services.map((service, index) => (
-              <Card key={index} className="text-center transform hover:-translate-y-2 transition-transform duration-300 ease-in-out shadow-lg hover:shadow-2xl rounded-xl animate-slide-in hover:border-primary">
-                <CardHeader className="items-center">
-                  {service.icon}
-                  <CardTitle className="text-2xl pt-4">{service.title}</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <CardDescription>{service.description}</CardDescription>
-                  <Button asChild variant="link" className="mt-4 text-primary">
-                    <Link href={service.link}>Learn More <ArrowRight className="ml-2 h-4 w-4" /></Link>
-                  </Button>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
+          <ScrollAnimation>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {services.map((service, index) => (
+                <Card key={index} className="text-center transform hover:-translate-y-2 transition-transform duration-300 ease-in-out shadow-lg hover:shadow-2xl rounded-xl hover:border-primary">
+                  <CardHeader className="items-center">
+                    {service.icon}
+                    <CardTitle className="text-2xl pt-4">{service.title}</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <CardDescription>{service.description}</CardDescription>
+                    <Button asChild variant="link" className="mt-4 text-primary">
+                      <Link href={service.link}>Learn More <ArrowRight className="ml-2 h-4 w-4" /></Link>
+                    </Button>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </ScrollAnimation>
         </div>
       </section>
 
       <section className="py-16 md:py-24 bg-card">
         <div className="container mx-auto px-4 text-center max-w-4xl">
-          <h2 className="text-3xl md:text-4xl font-bold">Our Mission &amp; Faith</h2>
-          <blockquote className="mt-6 text-xl italic text-muted-foreground border-l-4 border-primary pl-6">
-            "Therefore, if anyone is in Christ, the new creation has come: The old has gone, the new is here!"
-            <cite className="block not-italic mt-2 text-base">- 2 Corinthians 5:17</cite>
-          </blockquote>
-          <p className="mt-6 text-lg">
-            We believe in service that renews, restores, and uplifts. Our work is driven by faith, a commitment to kindness, and a passion for creating clean, peaceful environments for our clients. Each job is an opportunity to serve with grace and deliver a result that feels like a gift.
-          </p>
+          <ScrollAnimation>
+            <h2 className="text-3xl md:text-4xl font-bold">Our Mission &amp; Faith</h2>
+            <blockquote className="mt-6 text-xl italic text-muted-foreground border-l-4 border-primary pl-6">
+              "Therefore, if anyone is in Christ, the new creation has come: The old has gone, the new is here!"
+              <cite className="block not-italic mt-2 text-base">- 2 Corinthians 5:17</cite>
+            </blockquote>
+            <p className="mt-6 text-lg">
+              We believe in service that renews, restores, and uplifts. Our work is driven by faith, a commitment to kindness, and a passion for creating clean, peaceful environments for our clients. Each job is an opportunity to serve with grace and deliver a result that feels like a gift.
+            </p>
+          </ScrollAnimation>
         </div>
       </section>
 
       <section className="py-16 md:py-24 bg-background">
         <div className="container mx-auto px-4">
-          <h2 className="text-center text-3xl md:text-4xl font-bold mb-12">How It Works</h2>
-          <div className="relative grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
-            {howItWorksSteps.map((step) => (
-              <div key={step.step} className="flex flex-col items-center z-10">
-                <div className="flex items-center justify-center w-16 h-16 rounded-full bg-primary text-primary-foreground font-bold text-2xl border-4 border-background mb-4">
-                  {step.step}
+          <ScrollAnimation>
+            <h2 className="text-center text-3xl md:text-4xl font-bold mb-12">How It Works</h2>
+            <div className="relative grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+              {howItWorksSteps.map((step) => (
+                <div key={step.step} className="flex flex-col items-center z-10">
+                  <div className="flex items-center justify-center w-16 h-16 rounded-full bg-primary text-primary-foreground font-bold text-2xl border-4 border-background mb-4">
+                    {step.step}
+                  </div>
+                  <h3 className="text-2xl font-semibold mb-2">{step.title}</h3>
+                  <p className="text-muted-foreground">{step.description}</p>
                 </div>
-                <h3 className="text-2xl font-semibold mb-2">{step.title}</h3>
-                <p className="text-muted-foreground">{step.description}</p>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          </ScrollAnimation>
         </div>
       </section>
       
       <section className="py-16 md:py-24 bg-card">
         <div className="container mx-auto px-4">
-          <h2 className="text-center text-3xl md:text-4xl font-bold mb-12">What Our Clients Say</h2>
+          <ScrollAnimation>
+            <h2 className="text-center text-3xl md:text-4xl font-bold mb-12">What Our Clients Say</h2>
+          </ScrollAnimation>
           <div
             className="group relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent_0,black_128px,black_calc(100%-128px),transparent_100%)]"
           >
@@ -225,11 +234,13 @@ export default function Home() {
 
       <section className="bg-primary text-primary-foreground py-12 md:py-20">
         <div className="container mx-auto px-4 text-center">
-          <h2 className="text-2xl md:text-3xl font-bold">Ready for a clean that feels like a blessing?</h2>
-          <p className="mt-2 text-lg">Let’s get started.</p>
-          <Button asChild size="lg" variant="secondary" className="mt-6 rounded-full">
-            <Link href="/booking">Schedule Your Service</Link>
-          </Button>
+          <ScrollAnimation>
+            <h2 className="text-2xl md:text-3xl font-bold">Ready for a clean that feels like a blessing?</h2>
+            <p className="mt-2 text-lg">Let’s get started.</p>
+            <Button asChild size="lg" variant="secondary" className="mt-6 rounded-full">
+              <Link href="/booking">Schedule Your Service</Link>
+            </Button>
+          </ScrollAnimation>
         </div>
       </section>
     </div>
