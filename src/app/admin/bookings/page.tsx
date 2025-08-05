@@ -75,16 +75,33 @@ const getStatusVariant = (status: string) => {
 
 
 export default function BookingsPage() {
-  const [filteredBookings, setFilteredBookings] = React.useState(bookings);
+  const [searchTerm, setSearchTerm] = React.useState('');
   const [activeTab, setActiveTab] = React.useState("all");
 
+  const bookingsByStatus = React.useMemo(() => {
+    if (activeTab === 'all') {
+      return bookings;
+    }
+    return bookings.filter(b => b.status.toLowerCase().replace(" ", "-") === activeTab);
+  }, [activeTab]);
+
+  const filteredBookings = React.useMemo(() => {
+    const lowercasedFilter = searchTerm.toLowerCase();
+    return bookingsByStatus.filter((booking) => {
+      return (
+        booking.customer.toLowerCase().includes(lowercasedFilter) ||
+        booking.email.toLowerCase().includes(lowercasedFilter) ||
+        booking.id.toLowerCase().includes(lowercasedFilter)
+      );
+    });
+  }, [searchTerm, bookingsByStatus]);
+
+  const handleSearch = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setSearchTerm(event.target.value);
+  };
+  
   const filterBookings = (status: string) => {
     setActiveTab(status);
-    if (status === 'all') {
-        setFilteredBookings(bookings);
-    } else {
-        setFilteredBookings(bookings.filter(b => b.status.toLowerCase().replace(" ", "-") === status));
-    }
   };
 
   return (
@@ -132,7 +149,7 @@ export default function BookingsPage() {
                 </Button>
                 <Button size="sm" className="h-8 gap-1">
                 <PlusCircle className="h-4 w-4" />
-                <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">
+                <span className="sr-only sm:not-sr-only sm:whitespace-rap">
                     Add Booking
                 </span>
                 </Button>
@@ -154,6 +171,8 @@ export default function BookingsPage() {
                             type="search"
                             placeholder="Search by customer, email, or booking ID..."
                             className="pl-8 sm:w-1/2 md:w-1/3"
+                            value={searchTerm}
+                            onChange={handleSearch}
                             />
                         </div>
                     </div>
