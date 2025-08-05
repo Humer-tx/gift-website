@@ -3,7 +3,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { 
   Bell, 
   BookOpen, 
@@ -37,6 +37,7 @@ import { cn } from "@/lib/utils";
 import { ThemeToggle } from "../theme-toggle";
 import { Avatar, AvatarFallback } from "../ui/avatar";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../ui/card";
+import { logout } from "@/app/login/actions";
 
 const navLinks = [
   { href: "/admin", label: "Dashboard", icon: <Home className="h-4 w-4" /> },
@@ -54,6 +55,12 @@ const navLinks = [
 
 export function AdminLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const router = useRouter();
+
+  const handleLogout = async () => {
+    await logout();
+    router.refresh(); 
+  };
 
   return (
     <div className="flex min-h-screen w-full flex-col bg-muted/40">
@@ -159,7 +166,7 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
               <DropdownMenuItem>Settings</DropdownMenuItem>
               <DropdownMenuItem>Support</DropdownMenuItem>
               <DropdownMenuSeparator />
-              <DropdownMenuItem>Logout</DropdownMenuItem>
+              <DropdownMenuItem onClick={handleLogout} className="cursor-pointer">Logout</DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
         </header>
