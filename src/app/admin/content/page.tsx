@@ -4,31 +4,36 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { FileEdit, Image as ImageIcon, BookOpen, Presentation } from "lucide-react";
+import Link from "next/link";
 
 const cmsFeatures = [
   {
     title: "Homepage Content",
     description: "Edit banners, headlines, and service descriptions.",
     icon: <FileEdit className="h-6 w-6" />,
-    link: "#"
+    link: "/admin/content/homepage",
+    disabled: true,
   },
   {
     title: "About Us Page",
     description: "Update the company story, team bios, and mission.",
     icon: <BookOpen className="h-6 w-6" />,
-    link: "#"
+    link: "/admin/content/about",
+    disabled: false,
   },
   {
     title: "Blog Posts & Tips",
     description: "Create and manage articles, tips, and promotions.",
     icon: <Presentation className="h-6 w-6" />,
-    link: "#"
+    link: "/admin/content/blog",
+    disabled: true,
   },
   {
     title: "Gallery Images",
     description: "Manage 'Before & After' photos in the gallery.",
     icon: <ImageIcon className="h-6 w-6" />,
-    link: "#"
+    link: "/admin/content/gallery",
+    disabled: true,
   },
 ];
 
@@ -62,8 +67,8 @@ export default function ContentManagementPage() {
                   <p className="text-muted-foreground">{feature.description}</p>
                 </CardContent>
                 <CardContent>
-                  <Button variant="outline" className="w-full" disabled>
-                    Manage Content
+                  <Button asChild variant="outline" className="w-full" disabled={feature.disabled}>
+                    <Link href={feature.link}>Manage Content</Link>
                   </Button>
                 </CardContent>
               </Card>
