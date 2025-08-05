@@ -32,7 +32,6 @@ const navLinks = [
       { name: "Combined Packages", href: "/services/combo-deals" },
     ]
   },
-  { name: "Pricing", href: "/pricing" },
   { name: "Gallery", href: "/gallery" },
   { name: "About Us", href: "/about" },
   { name: "Contact", href: "/contact" },
