@@ -28,7 +28,7 @@ export async function login(formData: FormData) {
   // For this example, we'll just log it.
   // In a real app you would redirect to a dashboard on success.
   cookies().set('isLoggedIn', 'true');
-  redirect('/');
+  redirect('/admin');
 }
 
 export async function logout() {
