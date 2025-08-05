@@ -10,8 +10,20 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+  DialogFooter,
+} from "@/components/ui/dialog"
+import Image from "next/image";
 
 export default function SettingsPage() {
+  const [is2faDialogOpen, setIs2faDialogOpen] = React.useState(false);
+
   return (
     <div className="flex-1 space-y-4 p-4 md:p-8 pt-6">
       <div className="flex items-center justify-between space-y-2">
@@ -152,38 +164,61 @@ export default function SettingsPage() {
         </TabsContent>
         
         <TabsContent value="security">
-          <Card>
-            <CardHeader>
-              <CardTitle>Security Settings</CardTitle>
-              <CardDescription>Manage passwords, two-factor authentication, and other security features.</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="flex items-center justify-between p-4 border rounded-lg">
-                  <div className="space-y-1">
-                    <Label>Two-Factor Authentication (2FA)</Label>
-                    <p className="text-sm text-muted-foreground">Enhance account security by requiring a second verification step.</p>
+           <Dialog open={is2faDialogOpen} onOpenChange={setIs2faDialogOpen}>
+            <Card>
+              <CardHeader>
+                <CardTitle>Security Settings</CardTitle>
+                <CardDescription>Manage passwords, two-factor authentication, and other security features.</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="flex items-center justify-between p-4 border rounded-lg">
+                    <div className="space-y-1">
+                      <Label>Two-Factor Authentication (2FA)</Label>
+                      <p className="text-sm text-muted-foreground">Enhance account security by requiring a second verification step.</p>
+                    </div>
+                    <DialogTrigger asChild>
+                      <Button variant="outline">Enable 2FA</Button>
+                    </DialogTrigger>
+                </div>
+                 <div className="flex items-center justify-between p-4 border rounded-lg">
+                    <div className="space-y-1">
+                      <Label>Session Timeout</Label>
+                      <p className="text-sm text-muted-foreground">Set the duration of inactivity before users are logged out.</p>
+                    </div>
+                     <Select defaultValue="30">
+                        <SelectTrigger className="w-48">
+                            <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                            <SelectItem value="15">15 Minutes</SelectItem>
+                            <SelectItem value="30">30 Minutes</SelectItem>
+                            <SelectItem value="60">1 Hour</SelectItem>
+                             <SelectItem value="never">Never</SelectItem>
+                        </SelectContent>
+                    </Select>
+                </div>
+              </CardContent>
+            </Card>
+             <DialogContent className="sm:max-w-md">
+                <DialogHeader>
+                  <DialogTitle>Enable Two-Factor Authentication</DialogTitle>
+                  <DialogDescription>
+                    Scan the QR code with your authenticator app and enter the code to verify.
+                  </DialogDescription>
+                </DialogHeader>
+                <div className="flex flex-col items-center gap-4 py-4">
+                  <Image src="https://placehold.co/200x200" alt="QR Code Placeholder" width={200} height={200} data-ai-hint="qr code"/>
+                  <div className="w-full space-y-2">
+                    <Label htmlFor="verification-code">Verification Code</Label>
+                    <Input id="verification-code" placeholder="Enter 6-digit code" />
                   </div>
-                  <Button variant="outline">Enable 2FA</Button>
-              </div>
-               <div className="flex items-center justify-between p-4 border rounded-lg">
-                  <div className="space-y-1">
-                    <Label>Session Timeout</Label>
-                    <p className="text-sm text-muted-foreground">Set the duration of inactivity before users are logged out.</p>
-                  </div>
-                   <Select defaultValue="30">
-                      <SelectTrigger className="w-48">
-                          <SelectValue />
-                      </SelectTrigger>
-                      <SelectContent>
-                          <SelectItem value="15">15 Minutes</SelectItem>
-                          <SelectItem value="30">30 Minutes</SelectItem>
-                          <SelectItem value="60">1 Hour</SelectItem>
-                           <SelectItem value="never">Never</SelectItem>
-                      </SelectContent>
-                  </Select>
-              </div>
-            </CardContent>
-          </Card>
+                </div>
+                <DialogFooter>
+                  <Button type="button" variant="secondary" onClick={() => setIs2faDialogOpen(false)}>Cancel</Button>
+                  <Button type="submit">Verify & Enable</Button>
+                </DialogFooter>
+              </DialogContent>
+           </Dialog>
         </TabsContent>
 
         <TabsContent value="roles">
