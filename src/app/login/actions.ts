@@ -23,12 +23,19 @@ export async function login(formData: FormData) {
 
   // Here you would typically handle authentication against a database
   // or an authentication provider like Firebase Auth.
-  console.log("Login attempt with:", parsed.data);
+  console.log("Login attempt with:", parsed.data.email);
 
-  // For this example, we'll just log it.
-  // In a real app you would redirect to a dashboard on success.
+  // For this example, we'll determine the user's role based on their email
+  // and redirect them to the appropriate dashboard.
+  const isAdmin = parsed.data.email.endsWith('@giftauto.com');
+
   cookies().set('isLoggedIn', 'true');
-  redirect('/admin');
+  
+  if (isAdmin) {
+    redirect('/admin');
+  } else {
+    redirect('/dashboard');
+  }
 }
 
 export async function logout() {
