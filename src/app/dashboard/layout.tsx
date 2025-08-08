@@ -48,43 +48,47 @@ export default function ClientDashboardLayout({ children }: { children: React.Re
     router.refresh(); 
   };
 
-  return (
-    <div className="grid min-h-screen w-full md:grid-cols-[220px_1fr] lg:grid-cols-[280px_1fr]">
-      <div className="hidden border-r bg-muted/40 md:block">
-        <div className="flex h-full max-h-screen flex-col gap-2">
-          <div className="flex h-14 items-center border-b px-4 lg:h-[60px] lg:px-6">
-            <Link href="/" className="flex items-center gap-2 font-semibold">
-              <Heart className="h-6 w-6 text-primary" />
-              <span>Client Dashboard</span>
-            </Link>
-          </div>
-          <div className="flex-1">
-            <nav className="grid items-start px-2 text-sm font-medium lg:px-4">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={cn(
-                    "flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary",
-                    pathname === link.href && "bg-muted text-primary"
-                  )}
-                >
-                  {link.icon}
-                  {link.label}
-                </Link>
-              ))}
-            </nav>
-          </div>
-          <div className="mt-auto p-4">
-             <Button onClick={handleLogout} className="w-full justify-start gap-3">
-              <LogOut className="h-5 w-5"/>
-              Logout
-            </Button>
-          </div>
-        </div>
+  const SidebarContentNav = () => (
+    <div className="flex h-full max-h-screen flex-col gap-2">
+      <div className="flex h-14 items-center border-b px-4 lg:h-[60px] lg:px-6">
+        <Link href="/" className="flex items-center gap-2 font-semibold">
+          <Heart className="h-6 w-6 text-primary" />
+          <span>Client Dashboard</span>
+        </Link>
       </div>
-      <div className="flex flex-col">
-        <header className="flex h-14 items-center gap-4 border-b bg-muted/40 px-4 lg:h-[60px] lg:px-6">
+      <div className="flex-1">
+        <nav className="grid items-start px-2 text-sm font-medium lg:px-4">
+          {navLinks.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className={cn(
+                "flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary",
+                pathname === link.href && "bg-muted text-primary"
+              )}
+            >
+              {link.icon}
+              {link.label}
+            </Link>
+          ))}
+        </nav>
+      </div>
+      <div className="mt-auto p-4">
+         <Button onClick={handleLogout} className="w-full justify-start gap-3">
+          <LogOut className="h-5 w-5"/>
+          Logout
+        </Button>
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="min-h-screen w-full bg-muted/40">
+      <aside className="fixed inset-y-0 left-0 z-10 hidden w-64 flex-col border-r bg-background md:flex">
+          <SidebarContentNav />
+      </aside>
+      <div className="flex flex-col md:pl-64">
+        <header className="sticky top-0 z-10 flex h-14 items-center gap-4 border-b bg-background px-4 sm:px-6">
           <Sheet>
             <SheetTrigger asChild>
               <Button
@@ -96,35 +100,8 @@ export default function ClientDashboardLayout({ children }: { children: React.Re
                 <span className="sr-only">Toggle navigation menu</span>
               </Button>
             </SheetTrigger>
-            <SheetContent side="left" className="flex flex-col">
-              <nav className="grid gap-2 text-lg font-medium">
-                <Link
-                  href="/"
-                  className="flex items-center gap-2 text-lg font-semibold mb-4"
-                >
-                  <Heart className="h-6 w-6 text-primary" />
-                  <span>Client Dashboard</span>
-                </Link>
-                 {navLinks.map((link) => (
-                    <Link
-                    key={link.href}
-                    href={link.href}
-                    className={cn(
-                        "flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary",
-                        pathname === link.href && "bg-muted text-primary"
-                    )}
-                    >
-                    {link.icon}
-                    {link.label}
-                    </Link>
-                ))}
-              </nav>
-               <div className="mt-auto">
-                 <Button onClick={handleLogout} className="w-full justify-start gap-3">
-                  <LogOut className="h-5 w-5"/>
-                  Logout
-                </Button>
-              </div>
+            <SheetContent side="left" className="flex flex-col p-0">
+               <SidebarContentNav />
             </SheetContent>
           </Sheet>
           <div className="w-full flex-1" />
@@ -134,7 +111,7 @@ export default function ClientDashboardLayout({ children }: { children: React.Re
             <AvatarFallback>U</AvatarFallback>
           </Avatar>
         </header>
-        <main className="flex flex-1 flex-col gap-4 p-4 lg:gap-6 lg:p-6">
+        <main className="flex-1 p-4 sm:px-6 sm:py-6 lg:p-8">
           {children}
         </main>
       </div>
