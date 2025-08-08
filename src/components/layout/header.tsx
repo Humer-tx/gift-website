@@ -117,6 +117,9 @@ export function Header() {
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
                 <DropdownMenuItem asChild>
+                  <Link href="/dashboard">My Dashboard</Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
                   <Link href="/admin">Admin</Link>
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />

@@ -13,10 +13,15 @@ export function LayoutProvider({
 }) {
   const pathname = usePathname();
   const isAdminPage = pathname.startsWith('/admin');
+  const isDashboardPage = pathname.startsWith('/dashboard');
   const isAuthPage = pathname === '/login' || pathname === '/signup';
 
   if (isAdminPage) {
     return <AdminLayout>{children}</AdminLayout>
+  }
+  
+  if (isDashboardPage) {
+      return <>{children}</>;
   }
 
   if (isAuthPage) {
