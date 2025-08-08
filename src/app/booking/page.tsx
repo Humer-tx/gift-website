@@ -1,8 +1,14 @@
 
+"use client";
+
 import { Suspense } from "react";
 import { BookingForm } from "@/components/booking-form";
+import { useSearchParams } from "next/navigation";
 
-function BookingFormLoader({ service }: { service: string | null }) {
+function BookingFormLoader() {
+  const searchParams = useSearchParams();
+  const service = searchParams.get('service');
+  
   return (
     <div className="container mx-auto px-4 py-16">
       <div className="text-center mb-12">
@@ -19,16 +25,10 @@ function BookingFormLoader({ service }: { service: string | null }) {
   );
 }
 
-export default function BookingPage({
-  searchParams,
-}: {
-  searchParams?: { [key: string]: string | string[] | undefined };
-}) {
-  const service = typeof searchParams?.service === 'string' ? searchParams.service : null;
-
+export default function BookingPage() {
   return (
     <Suspense fallback={<div>Loading...</div>}>
-      <BookingFormLoader service={service} />
+      <BookingFormLoader />
     </Suspense>
   );
 }
