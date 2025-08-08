@@ -31,7 +31,7 @@ export default function AutoDetailingPage() {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
         {services.map(service => (
-          <Card key={service.name} className="flex flex-col rounded-xl shadow-lg">
+          <Card key={service.name} className="flex flex-col rounded-xl shadow-lg transform hover:-translate-y-2 transition-transform duration-300 ease-in-out hover:shadow-2xl">
             <CardHeader>
               <CardTitle className="text-2xl">{service.name}</CardTitle>
               <CardDescription>Starting from</CardDescription>
