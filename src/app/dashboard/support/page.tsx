@@ -54,7 +54,7 @@ export default function SupportPage() {
               <h3 className="font-semibold mt-4">{action.title}</h3>
               <p className="text-sm text-muted-foreground mt-1 mb-4 flex-grow">{action.description}</p>
               <Button asChild={action.isLink} disabled={action.disabled} className="w-full">
-                {action.isLink ? <a href={action.href}>{action.buttonText}</a> : <button>{action.buttonText}</button>}
+                {action.isLink ? <a href={action.href}>{action.buttonText}</a> : <span>{action.buttonText}</span>}
               </Button>
             </Card>
           ))}
