@@ -97,7 +97,7 @@ export default function LoginPage() {
         <Dialog open={true} onOpenChange={() => {}}>
             <DialogContent className="sm:max-w-md" onInteractOutside={(e) => e.preventDefault()} hideCloseButton>
                 <DialogHeader>
-                    <DialogTitle className="text-center text-2xl font-bold">Who are you?</DialogTitle>
+                    <DialogTitle className="text-center text-2xl font-bold text-primary">Who are you?</DialogTitle>
                     <DialogDescription className="text-center">
                         Please select your role to continue.
                     </DialogDescription>
