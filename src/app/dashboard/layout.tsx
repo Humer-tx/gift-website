@@ -93,7 +93,7 @@ export default function ClientDashboardLayout({ children }: { children: React.Re
           <SidebarContentNav />
       </aside>
       <div className="flex flex-col md:pl-64">
-        <header className="sticky top-0 z-10 flex h-14 items-center gap-4 border-b bg-background px-4 lg:h-[60px] lg:px-6">
+        <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b bg-background px-6 shadow-sm">
           <Sheet>
             <SheetTrigger asChild>
               <Button
