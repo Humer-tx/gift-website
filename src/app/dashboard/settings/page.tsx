@@ -18,6 +18,27 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
+import { Home, Building, ChevronRight } from "lucide-react";
+import Link from "next/link";
+import { Badge } from "@/components/ui/badge";
+
+const savedAddresses = [
+  {
+    id: 1,
+    tag: "Home",
+    address: "123 Clean St, Portland, OR 97201",
+    isDefault: true,
+    icon: <Home className="h-5 w-5 text-primary" />,
+  },
+  {
+    id: 2,
+    tag: "Office",
+    address: "456 Sparkle Ave, Beaverton, OR 97005",
+    isDefault: false,
+    icon: <Building className="h-5 w-5 text-primary" />,
+  },
+];
+
 
 export default function AccountSettingsPage() {
   return (
@@ -50,6 +71,31 @@ export default function AccountSettingsPage() {
         </CardContent>
         <CardFooter>
           <Button>Save Changes</Button>
+        </CardFooter>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Saved Addresses</CardTitle>
+          <CardDescription>Manage the locations for your services.</CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4">
+            {savedAddresses.map((item) => (
+              <div key={item.id} className="flex items-center justify-between p-3 border rounded-lg">
+                <div className="flex items-center gap-3">
+                    {item.icon}
+                    <div>
+                        <p className="font-semibold">{item.tag} {item.isDefault && <Badge variant="secondary">Default</Badge>}</p>
+                        <p className="text-sm text-muted-foreground">{item.address}</p>
+                    </div>
+                </div>
+              </div>
+            ))}
+        </CardContent>
+        <CardFooter>
+            <Button variant="outline" asChild>
+                <Link href="/dashboard/addresses">Manage Addresses</Link>
+            </Button>
         </CardFooter>
       </Card>
       
