@@ -112,6 +112,34 @@ export default function ClientDashboardLayout({ children }: { children: React.Re
             </SheetContent>
           </Sheet>
           <div className="w-full flex-1" />
+           <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="ghost" size="icon" className="relative">
+                <Bell className="h-5 w-5" />
+                <span className="sr-only">Notifications</span>
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-80">
+              <DropdownMenuLabel>Notifications</DropdownMenuLabel>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem asChild>
+                 <Link href="/dashboard/notifications" className="flex flex-col items-start">
+                    <p className="font-semibold">Booking Confirmed</p>
+                    <p className="text-xs text-muted-foreground">Your 'Premium Detail' is confirmed.</p>
+                 </Link>
+              </DropdownMenuItem>
+               <DropdownMenuItem asChild>
+                 <Link href="/dashboard/notifications" className="flex flex-col items-start">
+                    <p className="font-semibold">Payment Received</p>
+                    <p className="text-xs text-muted-foreground">Thank you for your payment of $199.00.</p>
+                 </Link>
+              </DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem asChild>
+                <Link href="/dashboard/notifications" className="w-full justify-center">View All Notifications</Link>
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
           <ThemeToggle />
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
