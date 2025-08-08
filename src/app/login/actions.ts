@@ -8,6 +8,7 @@ import { cookies } from 'next/headers'
 const loginSchema = z.object({
   email: z.string().email(),
   password: z.string(),
+  role: z.enum(['client', 'admin']),
 });
 
 export async function login(formData: FormData) {
@@ -23,15 +24,11 @@ export async function login(formData: FormData) {
 
   // Here you would typically handle authentication against a database
   // or an authentication provider like Firebase Auth.
-  console.log("Login attempt with:", parsed.data.email);
-
-  // For this example, we'll determine the user's role based on their email
-  // and redirect them to the appropriate dashboard.
-  const isAdmin = parsed.data.email.endsWith('@giftauto.com');
+  console.log("Login attempt for:", parsed.data.email, "as", parsed.data.role);
 
   cookies().set('isLoggedIn', 'true');
   
-  if (isAdmin) {
+  if (parsed.data.role === 'admin') {
     redirect('/admin');
   } else {
     redirect('/dashboard');

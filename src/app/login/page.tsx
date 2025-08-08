@@ -8,15 +8,20 @@ import { Label } from "@/components/ui/label";
 import Link from "next/link";
 import { login } from "./actions";
 import { useRouter } from "next/navigation";
+import { useRef } from "react";
 
 export default function LoginPage() {
   const router = useRouter();
+  const formRef = useRef<HTMLFormElement>(null);
+  const roleRef = useRef<HTMLInputElement>(null);
 
-  const handleLogin = async (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const formData = new FormData(event.currentTarget);
-    await login(formData);
-    router.refresh(); // Force a refresh to re-check auth state and redirect
+  const handleLogin = async (role: 'client' | 'admin') => {
+    if (formRef.current && roleRef.current) {
+      roleRef.current.value = role;
+      const formData = new FormData(formRef.current);
+      await login(formData);
+      router.refresh(); // Force a refresh to re-check auth state and redirect
+    }
   };
 
   return (
@@ -26,7 +31,7 @@ export default function LoginPage() {
           <CardTitle className="text-2xl">Login</CardTitle>
           <CardDescription>Welcome back! Please enter your details.</CardDescription>
         </CardHeader>
-        <form onSubmit={handleLogin}>
+        <form ref={formRef} onSubmit={(e) => e.preventDefault()}>
           <CardContent className="space-y-4">
             <div className="space-y-2">
               <Label htmlFor="email">Email</Label>
@@ -41,9 +46,15 @@ export default function LoginPage() {
               </div>
               <Input id="password" name="password" type="password" required />
             </div>
-            <Button type="submit" className="w-full rounded-full">
-              Login
-            </Button>
+            <input type="hidden" name="role" ref={roleRef} />
+            <div className="flex flex-col space-y-2">
+                <Button type="button" onClick={() => handleLogin('client')} className="w-full rounded-full">
+                Login as Client
+                </Button>
+                <Button type="button" onClick={() => handleLogin('admin')} className="w-full rounded-full" variant="secondary">
+                Login as Admin
+                </Button>
+            </div>
           </CardContent>
         </form>
         <CardFooter className="text-center text-sm">
