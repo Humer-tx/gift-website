@@ -14,7 +14,7 @@ export default function DashboardOverviewPage() {
     <div className="flex flex-col gap-6">
         <div className="flex items-center gap-4">
             <Avatar className="h-20 w-20">
-                <AvatarImage src="https://placehold.co/100x100" alt="User Name" />
+                <AvatarImage src="https://placehold.co/100x100" alt="User Name" data-ai-hint="person portrait" />
                 <AvatarFallback>UN</AvatarFallback>
             </Avatar>
             <div>
