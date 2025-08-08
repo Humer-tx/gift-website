@@ -1,9 +1,10 @@
+
 "use client";
 
 import { usePathname } from 'next/navigation'
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
-import { AdminLayout } from '../admin/layout';
+import { AdminLayout } from "@/components/layout/admin-layout";
 
 export function LayoutProvider({
   children,
