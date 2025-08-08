@@ -2,7 +2,6 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { useSearchParams } from 'next/navigation'
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -50,13 +49,11 @@ const servicePrices: Record<string, number> = {
   combo: 350,
 };
 
-export function BookingForm() {
+export function BookingForm({ service }: { service: string | null }) {
   const [step, setStep] = useState(1);
   const [paymentMethod, setPaymentMethod] = useState<"card" | "paypal" | null>(null);
   const [bookingData, setBookingData] = useState<BookingFormValues | null>(null);
   const { toast } = useToast();
-  const searchParams = useSearchParams()
-  const service = searchParams.get('service');
   const invoiceRef = useRef<HTMLDivElement>(null);
 
   const form = useForm<BookingFormValues>({

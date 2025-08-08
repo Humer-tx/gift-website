@@ -1,7 +1,8 @@
+
 import { Suspense } from "react";
 import { BookingForm } from "@/components/booking-form";
 
-function BookingFormLoader() {
+function BookingFormLoader({ service }: { service: string | null }) {
   return (
     <div className="container mx-auto px-4 py-16">
       <div className="text-center mb-12">
@@ -12,16 +13,22 @@ function BookingFormLoader() {
       </div>
 
       <div className="max-w-4xl mx-auto">
-        <BookingForm />
+        <BookingForm service={service} />
       </div>
     </div>
   );
 }
 
-export default function BookingPage() {
+export default function BookingPage({
+  searchParams,
+}: {
+  searchParams?: { [key: string]: string | string[] | undefined };
+}) {
+  const service = typeof searchParams?.service === 'string' ? searchParams.service : null;
+
   return (
     <Suspense fallback={<div>Loading...</div>}>
-      <BookingFormLoader />
+      <BookingFormLoader service={service} />
     </Suspense>
   );
 }
