@@ -63,7 +63,7 @@ export default function ClientDashboardLayout({ children }: { children: React.Re
           <span>Client Dashboard</span>
         </Link>
       </div>
-      <div className="flex-1">
+      <div className="flex-1 overflow-y-auto">
         <nav className="grid items-start px-2 text-sm font-medium lg:px-4">
           {navLinks.map((link) => (
             <Link
@@ -80,7 +80,7 @@ export default function ClientDashboardLayout({ children }: { children: React.Re
           ))}
         </nav>
       </div>
-      <div className="mt-auto p-4">
+      <div className="mt-auto p-4 border-t">
          <Button onClick={handleLogout} className="w-full justify-start gap-3">
           <LogOut className="h-5 w-5"/>
           Logout
@@ -90,14 +90,12 @@ export default function ClientDashboardLayout({ children }: { children: React.Re
   );
 
   return (
-    <div className="grid min-h-screen w-full md:grid-cols-[220px_1fr] lg:grid-cols-[280px_1fr]">
-      <div className="hidden border-r bg-muted/40 md:block">
-        <div className="flex h-full max-h-screen flex-col gap-2">
-           <SidebarContentNav />
-        </div>
-      </div>
-      <div className="flex flex-col">
-        <header className="flex h-14 items-center gap-4 border-b bg-background px-4 lg:h-[60px] lg:px-6">
+    <div className="min-h-screen w-full bg-muted/40">
+      <aside className="fixed inset-y-0 left-0 z-10 hidden w-64 flex-col border-r bg-background md:flex">
+          <SidebarContentNav />
+      </aside>
+      <div className="flex flex-col md:pl-64">
+        <header className="sticky top-0 z-10 flex h-14 items-center gap-4 border-b bg-background px-4 lg:h-[60px] lg:px-6">
           <Sheet>
             <SheetTrigger asChild>
               <Button
