@@ -22,6 +22,10 @@ import { Home, Building, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 
+const savedAddresses = [
+  { type: "Home", address: "123 Main St, Anytown, USA", isPrimary: true },
+  { type: "Work", address: "456 Business Ave, Anytown, USA", isPrimary: false },
+];
 
 export default function AccountSettingsPage() {
   return (
@@ -80,6 +84,34 @@ export default function AccountSettingsPage() {
         </CardContent>
         <CardFooter>
           <Button>Update Password</Button>
+        </CardFooter>
+      </Card>
+
+       <Card>
+        <CardHeader>
+          <CardTitle>Saved Addresses</CardTitle>
+          <CardDescription>Manage your saved addresses for faster booking.</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-4">
+            {savedAddresses.map((addr, index) => (
+              <div key={index} className="flex items-center justify-between rounded-lg border p-4">
+                <div className="flex items-center gap-4">
+                  {addr.type === "Home" ? <Home className="h-6 w-6 text-muted-foreground" /> : <Building className="h-6 w-6 text-muted-foreground" />}
+                  <div>
+                    <div className="font-semibold">{addr.type} {addr.isPrimary && <Badge variant="secondary">Primary</Badge>}</div>
+                    <p className="text-sm text-muted-foreground">{addr.address}</p>
+                  </div>
+                </div>
+                <Button variant="ghost" size="icon">
+                  <ChevronRight className="h-4 w-4" />
+                </Button>
+              </div>
+            ))}
+          </div>
+        </CardContent>
+        <CardFooter>
+          <Button variant="outline">Add New Address</Button>
         </CardFooter>
       </Card>
 
