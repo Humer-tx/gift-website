@@ -30,8 +30,10 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <LayoutProvider>{children}</LayoutProvider>
-          <Toaster />
+          <LayoutProvider>
+            {children}
+            <Toaster />
+          </LayoutProvider>
         </ThemeProvider>
       </body>
     </html>
