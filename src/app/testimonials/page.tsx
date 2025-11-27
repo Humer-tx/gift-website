@@ -1,3 +1,4 @@
+
 "use client";
 
 import { Star } from "lucide-react";
@@ -15,12 +16,12 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 
 
 const testimonials = [
-  { name: "Sarah L.", photoUrl: "https://placehold.co/100x100", service: "House Cleaning", rating: 5, review: "Absolutely blessed by their service! My car has never looked better, and the attention to detail was incredible. It truly felt like a gift." },
-  { name: "Michael R.", photoUrl: "https://placehold.co/100x100", service: "Auto Detailing", rating: 5, review: "The house cleaning was phenomenal. They were kind, respectful, and left our home feeling so fresh and renewed. Highly recommend!" },
-  { name: "David & Susan P.", photoUrl: "https://placehold.co/100x100", service: "Combo Deal", rating: 5, review: "We got the combo deal, and it was worth every penny. Professional, thorough, and all done with such a positive spirit. We'll be returning customers for sure!" },
-  { name: "Emily T.", photoUrl: "https://placehold.co/100x100", service: "Auto Detailing", rating: 4, review: "Great job on my SUV. It was a mess after a road trip with the kids. They got it looking almost new. A bit pricey but the quality is there." },
-  { name: "Robert G.", photoUrl: "https://placehold.co/100x100", service: "House Cleaning", rating: 5, review: "I scheduled a deep clean before my parents visited and I was blown away. They didn't miss a single spot. Very trustworthy and professional crew." },
-  { name: "Maria C.", photoUrl: "https://placehold.co/100x100", service: "Auto Detailing", rating: 5, review: "The interior detailing is magical. All the coffee stains and kid messes are gone. The car smells amazing. Thank you, Grace!" },
+  { name: "Sarah L.", photoUrl: "https://picsum.photos/seed/201/100/100", service: "House Cleaning", rating: 5, review: "Absolutely blessed by their service! My car has never looked better, and the attention to detail was incredible. It truly felt like a gift." },
+  { name: "Michael R.", photoUrl: "https://picsum.photos/seed/202/100/100", service: "Auto Detailing", rating: 5, review: "The house cleaning was phenomenal. They were kind, respectful, and left our home feeling so fresh and renewed. Highly recommend!" },
+  { name: "David & Susan P.", photoUrl: "https://picsum.photos/seed/203/100/100", service: "Combo Deal", rating: 5, review: "We got the combo deal, and it was worth every penny. Professional, thorough, and all done with such a positive spirit. We'll be returning customers for sure!" },
+  { name: "Emily T.", photoUrl: "https://picsum.photos/seed/204/100/100", service: "Auto Detailing", rating: 4, review: "Great job on my SUV. It was a mess after a road trip with the kids. They got it looking almost new. A bit pricey but the quality is there." },
+  { name: "Robert G.", photoUrl: "https://picsum.photos/seed/205/100/100", service: "House Cleaning", rating: 5, review: "I scheduled a deep clean before my parents visited and I was blown away. They didn't miss a single spot. Very trustworthy and professional crew." },
+  { name: "Maria C.", photoUrl: "https://picsum.photos/seed/206/100/100", service: "Auto Detailing", rating: 5, review: "The interior detailing is magical. All the coffee stains and kid messes are gone. The car smells amazing. Thank you, Grace!" },
 ];
 
 const reviewSchema = z.object({
