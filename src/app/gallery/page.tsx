@@ -13,7 +13,7 @@ const galleryImages = [
   { type: "home", before: "https://github.com/Sapareux07/gift/blob/main/home%201.png?raw=true", after: "https://github.com/Sapareux07/gift/blob/main/home%202.png?raw=true", id: 2, hint: "messy room clean room" },
   { type: "combo", before: "https://picsum.photos/seed/305/600/400", after: "https://picsum.photos/seed/306/600/400", id: 3, hint: "dirty car clean livingroom" },
   { type: "auto", before: "https://github.com/Sapareux07/gift/blob/main/auto%201.1.png?raw=true", after: "https://github.com/Sapareux07/gift/blob/main/auto%202.1.png?raw=true", id: 4, hint: "muddy car interior clean interior" },
-  { type: "home", before: "https://picsum.photos/seed/309/600/400", after: "https://picsum.photos/seed/310/600/400", id: 5, hint: "dirty kitchen clean kitchen" },
+  { type: "home", before: "https://github.com/Sapareux07/gift/blob/main/home%201.1.png?raw=true", after: "https://github.com/Sapareux07/gift/blob/main/home%202.1.png?raw=true", id: 5, hint: "dirty kitchen clean kitchen" },
   { type: "auto", before: "https://github.com/Sapareux07/gift/blob/main/auto%201.2.png?raw=true", after: "https://github.com/Sapareux07/gift/blob/main/auto%202.2.png?raw=true", id: 6, hint: "dusty dashboard clean dashboard" },
   { type: "combo", before: "https://picsum.photos/seed/313/600/400", after: "https://picsum.photos/seed/314/600/400", id: 7, hint: "stained carpet clean car seat" },
   { type: "home", before: "https://picsum.photos/seed/315/600/400", after: "https://picsum.photos/seed/316/600/400", id: 8, hint: "dusty livingroom clean livingroom" },
