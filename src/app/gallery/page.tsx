@@ -8,14 +8,14 @@ import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
 const galleryImages = [
-  { type: "auto", before: "https://placehold.co/600x400", after: "https://placehold.co/600x400", id: 1, hint: "dirty car clean car" },
-  { type: "home", before: "https://placehold.co/600x400", after: "https://placehold.co/600x400", id: 2, hint: "messy room clean room" },
-  { type: "combo", before: "https://placehold.co/600x400", after: "https://placehold.co/600x400", id: 3, hint: "dirty car clean livingroom" },
-  { type: "auto", before: "https://placehold.co/600x400", after: "https://placehold.co/600x400", id: 4, hint: "muddy car interior clean interior" },
-  { type: "home", before: "https://placehold.co/600x400", after: "https://placehold.co/600x400", id: 5, hint: "dirty kitchen clean kitchen" },
-  { type: "auto", before: "https://placehold.co/600x400", after: "https://placehold.co/600x400", id: 6, hint: "dusty dashboard clean dashboard" },
-  { type: "combo", before: "https://placehold.co/600x400", after: "https://placehold.co/600x400", id: 7, hint: "stained carpet clean car seat" },
-  { type: "home", before: "https://placehold.co/600x400", after: "https://placehold.co/600x400", id: 8, hint: "dusty livingroom clean livingroom" },
+  { type: "auto", before: "https://github.com/Sapareux07/gift/blob/main/auto%201.png?raw=true", after: "https://github.com/Sapareux07/gift/blob/main/auto%202..png?raw=true", id: 1, hint: "dirty car clean car" },
+  { type: "home", before: "https://picsum.photos/seed/303/600/400", after: "https://picsum.photos/seed/304/600/400", id: 2, hint: "messy room clean room" },
+  { type: "combo", before: "https://picsum.photos/seed/305/600/400", after: "https://picsum.photos/seed/306/600/400", id: 3, hint: "dirty car clean livingroom" },
+  { type: "auto", before: "https://picsum.photos/seed/307/600/400", after: "https://picsum.photos/seed/308/600/400", id: 4, hint: "muddy car interior clean interior" },
+  { type: "home", before: "https://picsum.photos/seed/309/600/400", after: "https://picsum.photos/seed/310/600/400", id: 5, hint: "dirty kitchen clean kitchen" },
+  { type: "auto", before: "https://picsum.photos/seed/311/600/400", after: "https://picsum.photos/seed/312/600/400", id: 6, hint: "dusty dashboard clean dashboard" },
+  { type: "combo", before: "https://picsum.photos/seed/313/600/400", after: "https://picsum.photos/seed/314/600/400", id: 7, hint: "stained carpet clean car seat" },
+  { type: "home", before: "https://picsum.photos/seed/315/600/400", after: "https://picsum.photos/seed/316/600/400", id: 8, hint: "dusty livingroom clean livingroom" },
 ];
 
 export default function GalleryPage() {
