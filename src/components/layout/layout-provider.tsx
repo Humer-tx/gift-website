@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation'
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { AdminLayout } from "@/components/layout/admin-layout";
+import { ScrollToTopButton } from "@/components/scroll-to-top-button";
 
 export function LayoutProvider({
   children,
@@ -21,7 +22,7 @@ export function LayoutProvider({
   }
   
   if (isDashboardPage) {
-      return <>{children}</>;
+      return <>{children}<ScrollToTopButton /></>;
   }
 
   if (isAuthPage) {
@@ -35,6 +36,7 @@ export function LayoutProvider({
       <Header />
       <main className="flex-1">{children}</main>
       <Footer />
+      <ScrollToTopButton />
     </div>
   );
 }
