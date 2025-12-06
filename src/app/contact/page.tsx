@@ -53,7 +53,7 @@ export default function ContactPage() {
                 <CardContent>
                     <div className="aspect-video relative">
                         <Image 
-                            src="https://placehold.co/800x450" 
+                            src="https://picsum.photos/seed/500/800/450" 
                             alt="Map of Portland service area" 
                             layout="fill"
                             objectFit="cover"
