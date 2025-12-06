@@ -1,12 +1,13 @@
+
 import Image from "next/image";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { HeartHandshake, Users, Award } from "lucide-react";
 
 const teamMembers = [
-  { name: "Grace Founder", role: "Founder & Lead Detailer", imageUrl: "https://placehold.co/400x400" },
-  { name: "John Sparkle", role: "House Cleaning Supervisor", imageUrl: "https://placehold.co/400x400" },
-  { name: "Emily Shine", role: "Customer Relations", imageUrl: "https://placehold.co/400x400" },
+  { name: "Grace Founder", role: "Founder & Lead Detailer", imageUrl: "https://picsum.photos/seed/401/400/400" },
+  { name: "John Sparkle", role: "House Cleaning Supervisor", imageUrl: "https://picsum.photos/seed/402/400/400" },
+  { name: "Emily Shine", role: "Customer Relations", imageUrl: "https://picsum.photos/seed/403/400/400" },
 ];
 
 export default function AboutUsPage() {
@@ -28,7 +29,7 @@ export default function AboutUsPage() {
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div>
               <Image
-                src="https://placehold.co/600x400"
+                src="https://picsum.photos/seed/400/600/400"
                 alt="Founder smiling"
                 width={600}
                 height={400}
