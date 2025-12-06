@@ -1,3 +1,4 @@
+
 import Image from "next/image";
 import { Phone, Mail, Clock, MapPin } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -53,7 +54,7 @@ export default function ContactPage() {
                 <CardContent>
                     <div className="aspect-video relative">
                         <Image 
-                            src="https://picsum.photos/seed/500/800/450" 
+                            src="https://github.com/Sapareux07/Auto_Assist/blob/main/map.png?raw=true" 
                             alt="Map of Portland service area" 
                             layout="fill"
                             objectFit="cover"
